@@ -39,7 +39,9 @@ Once Maya is launched, import chr0000.fbx into the scene:\
 You can ignore the possible warnings that show up. The result should look like this:\
 ![image](https://user-images.githubusercontent.com/69110695/185993749-091b952f-a8df-4ec0-9185-f95ad4109bc6.png)\
 When enabling the texture, nothing really shows up. It is because Van's shadow is a mesh itself and is covering him.\
-
+You can hide that mesh by selecting the kage one and CTRL + H.\
+![image](https://user-images.githubusercontent.com/69110695/186008758-403e6306-bd17-4736-89c6-5eb5ef1e85cd.png)
+Note: if any texture looks wrong, you might want to convert them to DDS BC1.
 Right now, we don't really care, as the only thing we will be doing is applying a shader to each material. 
 We provide a chr.fx dummy shader that doesn't have any code in it, only parameters. The trick is that we will be using existing shaders
 from Cold Steel that were already compiled by the developers. In Maya, we are just using empty shaders to set the parameters in the output dae.
