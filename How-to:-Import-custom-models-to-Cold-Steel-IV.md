@@ -56,7 +56,7 @@ We will keep this file for later, but first, we need to open the .dae.phyre whic
 To do that, just drag and drop the .dae.phyre onto the PhyreDummyShaderCreator executable.\
 ![DummyShader](https://user-images.githubusercontent.com/69110695/186252733-b02b9a8e-c4ea-42d5-9c86-c15204d103de.gif)\
 It will produce a list of fx files, one for each shader variant used by the .dae.phyre. The one we will open with notepad is the shadow one, #7D5.\
-![image](https://user-images.githubusercontent.com/69110695/186252849-14262bc6-692d-490c-95c1-3ffaed4dde18.png)
+![image](https://user-images.githubusercontent.com/69110695/186252849-14262bc6-692d-490c-95c1-3ffaed4dde18.png)\
 It gives us the shader parameter for the shadow. Those are the ones we will copy in Maya for the ed8_chr.fx file applied to the shadow material.
 
 We provide the ed8_chr.fx dummy shader without any code in it, only parameters. Well technically the current version has some code in there but we don't care about it, we only need the switches.\
@@ -76,8 +76,39 @@ On the right (The attribute editor), instead of "Lambert", select colladadx11Sha
 ![image](https://user-images.githubusercontent.com/69110695/186246169-cb1af7f0-ca5d-4764-87fe-f81dd8d66ad5.png)\
 And then below, select the provided ed8_chr.fx.
 
+Here is the hard part. Once the fx is selected, a few sections appears.\
+![image](https://user-images.githubusercontent.com/69110695/186258285-04cb4f15-d1ec-4be5-9c02-5dcb6f8806ab.png)\
+You will first open the Material Switches one, and proceed to select every switches (every parameter name, if you want) that is present
+in the dummy shader file we created for the shadow previously (and opened in notepad).
+When you reach the "sampler" part after BloomIntensity, instead of activating all Samplers, just tick the "Activate Samplers" box, which will take care of all of them. Finally, the last one you want to tick is the Texture2D (the last line of the dummy fx file), DiffuseMapSampler.\
+![image](https://user-images.githubusercontent.com/69110695/186258739-8fbef591-b38e-45d3-b686-c57811c77337.png)\
+Once this is done, close this section and open the Material Parameters > Uniform section. You will get something like this:
+![image](https://user-images.githubusercontent.com/69110695/186258877-5581dfed-0e5b-4e92-9da3-65dbc59de37a.png)\
+We will now port all the values obtained from the dummy fx file:\
+![image](https://user-images.githubusercontent.com/69110695/186259223-1d1ba4ec-8f0c-4503-9df5-43876820bc1c.png)\
+Including the chr_shadow_conv.dds texture that will be used for the Texture2D parameter called DiffuseMapSampler. You will find this texture in any character PKG after conversion from .dds.phyre to .dds.
+For the half4 parameters, they use a color + a ".w" component". 
+You set the color in RGB value which will deal with the first 3 values and you set the .w to the fourth one.\
+![image](https://user-images.githubusercontent.com/69110695/186262665-387a709a-e2c8-4dfe-8845-177c0f1983e5.png)\
+![image](https://user-images.githubusercontent.com/69110695/186262771-b2173e94-9f8e-4f01-bea2-7fe0c29323cb.png)\
+However, usually they all have the same set of values, so the default values should do, and you shouldn't have to fill them.
 
+You should finally obtain something like this:\
+![image](https://user-images.githubusercontent.com/69110695/186262895-a41f15a8-1e83-4d6a-be0e-2c6e5dcdd4e0.png)\
+where file1 is chr_shadow_conv.dds.
 
+OK, that's one material done, now do all the others!...For this tutorial, we will stop here.\ 
+But you get the idea: the same process has to be gone through for all the materials so that each\
+of them has a different, custom shader.
+
+# Export to dae
+Now that the shader(s) have been taken care of, we will export the model to dae, which is the format used by the game.\
+To do this, go to File > Export All, create a new folder where we will extract the model, and set the export parameters like this:\
+![image](https://user-images.githubusercontent.com/69110695/186264413-fb724f85-60bd-4b08-af4f-e0c40138a148.png)\
+The "Files of type" field must be set to COLLADA exporter (not DAE_FBX export)\
+![image](https://user-images.githubusercontent.com/69110695/186264545-eaafbf98-cf71-408b-9903-053bc9c39e27.png)\
+It might take some time, the file might be quite large, but we can now proceed to the next step.
+# Conversion to phyre format
 
 
 
