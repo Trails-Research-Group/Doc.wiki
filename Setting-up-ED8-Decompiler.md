@@ -7,7 +7,7 @@ Also this guide will focus on ED84 (Cold Steel IV) but other games follow the sa
 First, make sure you have Python version 3.10 or a superior version installed to your computer. If you never installed Python, please grab the installer [here](https://www.python.org/downloads/).
 Once Python is installed, you will need to get ED8 Decompiler. Start by downloading the folder called "Decompiler2" in the [Falcom repository](https://github.com/Ouroboros/Falcom):
 ![image](https://user-images.githubusercontent.com/69110695/186164696-d20fcad9-b8dd-4bde-94cc-bf2960997092.png)\
-Create a new folder on your machine, called for example "Decompiler", and extract Decompiler 2 inside it:
+Create a new folder on your machine, called for example "Decompiler", and extract Decompiler2 inside it:
 ![image](https://user-images.githubusercontent.com/69110695/186166699-37993081-8358-43e2-8917-87f768bb4c85.png)\
 
 You will also need a few libraries, which are available [here](https://github.com/Ouroboros/PyLibs)\
@@ -22,9 +22,10 @@ Your environment is now technically set, minus a few packages that you might nee
 Grab a dat file, for example, scripts/ani/chr000.dat, and put it in the Decompiler directory.
 ![image](https://user-images.githubusercontent.com/69110695/186176366-e69e3cc8-6d63-4bed-88a3-43f0dc455f39.png)
 
-The, drag and drop your dat file onto decompile.bat. It might show something like this:\ 
+Then, drag and drop your dat file onto decompile.bat. It might show something like this:\ 
 ![image](https://user-images.githubusercontent.com/69110695/186174405-a23e3350-bf80-413a-ab4e-a06e35554b8b.png)\
-This means you still have a few packages to install. To do so, type "pip install <package_name>" in the console; on the above screenshot, <package_name> is to be replaced with "aiohttp".\
+This means you still have a few packages to install. To do so, type "pip install <package_name>" in the console; on the above screenshot, <package_name> is to be replaced with "aiohttp". So it gives: pip install aiohttp:\
+![image](https://user-images.githubusercontent.com/69110695/186177599-d97d20a1-a72f-4926-a45c-6b21ff5f033e.png)\
 It will install the corresponding package. Do that until all missing packages are installed and you can finally decompile a .dat file succesfully. Then the console will look like this:
 ![image](https://user-images.githubusercontent.com/69110695/186176063-1732ab5c-045b-4215-937f-6dde2c396b20.png)
 
