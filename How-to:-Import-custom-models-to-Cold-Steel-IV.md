@@ -42,7 +42,7 @@ When enabling the texture, nothing really shows up. It is because Van's shadow i
 You can hide that mesh by selecting the kage one and CTRL + H.\
 ![image](https://user-images.githubusercontent.com/69110695/186008758-403e6306-bd17-4736-89c6-5eb5ef1e85cd.png)\
 Note: if any texture looks wrong, you might want to convert them to DDS BC1.\
-Right now, we don't really care, as the only thing we will be doing is applying a shader to each material. \
+Right now, we don't really care, as the only thing we will be doing is applying a shader to each material.(Actually only she shadow, because it is a tedious process).
 
 # Applying shaders
 
