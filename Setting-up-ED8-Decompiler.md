@@ -1,0 +1,14 @@
+# ED8 Decompiler
+ED8 Decompiler is a powerful tool made by [Ouroboros](https://github.com/Ouroboros) (an actual developer, that's his name!) to edit script files in CS3/CS4/Reverie (called ED85). Scripts files contain the logic describing events, crafts, minigames, etc, and are located in the "data\scripts\ani\dat_en" folder of English games.
+However the installation could be a bit troublesome to newcomers who don't have a prior knowledge of how Python works, so this small guide will attempt to help you set up an environment to use the tool. There is also the [wiki of the Falcom repository](https://github.com/Ouroboros/Falcom/wiki/Decompiler2-ED8-Usage) that contains instructions in English, but I find them a bit lacking, thus why I am writing the present guide. \
+Also this guide will focus on ED84 (Cold Steel IV) but other games follow the same logic.
+
+# Setting up your environment
+First, make sure you have Python version 3.10 or a superior version installed to your computer. If you never installed Python, please grab the installer [here](https://www.python.org/downloads/).
+Once Python is installed, you will need to get ED8 Decompiler. Start by downloading the folder called "Decompiler2" in the [Falcom repository](https://github.com/Ouroboros/Falcom):
+![image](https://user-images.githubusercontent.com/69110695/186164696-d20fcad9-b8dd-4bde-94cc-bf2960997092.png)\
+Create a new folder on your machine, called for example "Decompiler", and extract Decompiler 2 inside it:
+![image](https://user-images.githubusercontent.com/69110695/186166699-37993081-8358-43e2-8917-87f768bb4c85.png)\
+You also need a few libraries, which are available [here](https://github.com/Ouroboros/PyLibs)\
+Extract PyLibs in the Decompiler folder where Decompiler2 is located:\
+![image](https://user-images.githubusercontent.com/69110695/186167377-5578605b-9629-4cb3-a6b6-bf6b51bca095.png)\
