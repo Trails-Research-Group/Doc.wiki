@@ -9,6 +9,32 @@ Once Python is installed, you will need to get ED8 Decompiler. Start by download
 ![image](https://user-images.githubusercontent.com/69110695/186164696-d20fcad9-b8dd-4bde-94cc-bf2960997092.png)\
 Create a new folder on your machine, called for example "Decompiler", and extract Decompiler 2 inside it:
 ![image](https://user-images.githubusercontent.com/69110695/186166699-37993081-8358-43e2-8917-87f768bb4c85.png)\
-You also need a few libraries, which are available [here](https://github.com/Ouroboros/PyLibs)\
+
+You will also need a few libraries, which are available [here](https://github.com/Ouroboros/PyLibs)\
 Extract PyLibs in the Decompiler folder where Decompiler2 is located:\
 ![image](https://user-images.githubusercontent.com/69110695/186167377-5578605b-9629-4cb3-a6b6-bf6b51bca095.png)\
+
+Next, put the [decompile.bat](https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/decompile.bat) and [recompile.bat](https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/recompile.bat) files we provide inside the Decompiler directory:
+![image](https://user-images.githubusercontent.com/69110695/186172877-ec0675df-81ba-4dae-9657-509a6853a94a.png)\
+Your environment is now technically set, minus a few packages that you might need and that we will take care in the following section.
+
+# Decompiling a .dat file
+Grab a dat file, for example, scripts/ani/chr000.dat, and put it in the Decompiler directory.
+![image](https://user-images.githubusercontent.com/69110695/186176366-e69e3cc8-6d63-4bed-88a3-43f0dc455f39.png)
+
+The, drag and drop your dat file onto decompile.bat. It might show something like this:\ 
+![image](https://user-images.githubusercontent.com/69110695/186174405-a23e3350-bf80-413a-ab4e-a06e35554b8b.png)\
+This means you still have a few packages to install. To do so, type "pip install <package_name>" in the console; on the above screenshot, <package_name> is to be replaced with "aiohttp".\
+It will install the corresponding package. Do that until all missing packages are installed and you can finally decompile a .dat file succesfully. Then the console will look like this:
+![image](https://user-images.githubusercontent.com/69110695/186176063-1732ab5c-045b-4215-937f-6dde2c396b20.png)
+
+# Recompiling a .dat file
+After decompiling the dat file, you obtained a .py file that appeared inside the Decompiler directory. Do whatever script editing you want to do, then when you are finished, drag and drop the .py onto recompile.bat.
+It should generate a new dat file, that you can put at its original place inside the game directory.
+
+
+
+
+
+
+
