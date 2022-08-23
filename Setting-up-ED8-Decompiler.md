@@ -24,10 +24,15 @@ Grab a dat file, for example, scripts/ani/chr000.dat, and put it in the Decompil
 
 Then, drag and drop your dat file onto decompile.bat. It might show something like this:\ 
 ![image](https://user-images.githubusercontent.com/69110695/186174405-a23e3350-bf80-413a-ab4e-a06e35554b8b.png)\
-This means you still have a few packages to install. To do so, type "pip install <package_name>" in the console; on the above screenshot, <package_name> is to be replaced with "aiohttp". So it gives: pip install aiohttp:\
-![image](https://user-images.githubusercontent.com/69110695/186177599-d97d20a1-a72f-4926-a45c-6b21ff5f033e.png)\
-It will install the corresponding package. Do that until all missing packages are installed and you can finally decompile a .dat file succesfully. Then the console will look like this:
+This means you still have a few packages to install. To do so, type "pip install <package_name>" in the console; on the above screenshot, <package_name> is to be replaced with "aiohttp". So it gives: pip install aiohttp:
+
+![image](https://user-images.githubusercontent.com/69110695/186177599-d97d20a1-a72f-4926-a45c-6b21ff5f033e.png)
+
+It will install the corresponding package. Do that until all missing packages are installed and you can finally decompile a .dat file succesfully. Then the console will look like this:\
 ![image](https://user-images.githubusercontent.com/69110695/186176063-1732ab5c-045b-4215-937f-6dde2c396b20.png)
+
+# The whole process of decompiling/recompiling:
+![DecompGuide](https://user-images.githubusercontent.com/69110695/186179044-4b9acdb0-eab1-457e-a7a9-221455721ba9.gif)
 
 # Recompiling a .dat file
 After decompiling the dat file, you obtained a .py file that appeared inside the Decompiler directory. Do whatever script editing you want to do, then when you are finished, drag and drop the .py onto recompile.bat.
