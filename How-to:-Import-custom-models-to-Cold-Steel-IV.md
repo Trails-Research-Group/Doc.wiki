@@ -68,7 +68,7 @@ the rendering engine to DirectX11 (Windows > Preferences):\
 Then restart Maya.
 Once Maya is restarted, you need to open the plugins manager (Windows > Preferences > Plug-in manager), find COLLADA and tick the Loaded box.\
 ![image](https://user-images.githubusercontent.com/69110695/186244862-e15d4b3c-1097-4476-b749-0b80ae77e3da.png)\
-Now you will be able to import .fx files and set the parameters for each material. For this tutorial we will only do the body material.
+Now you will be able to import .fx files and set the parameters for each material. As explained before, for this tutorial we will only do the shadow material.
 
 In Hypershade (Windows > Rendering Editors > Hypershade), select the chr_shadow material.\
 ![image](https://user-images.githubusercontent.com/69110695/186253758-7726a20f-71c7-4b04-9677-ab61946b4355.png)
