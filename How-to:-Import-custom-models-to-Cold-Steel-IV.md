@@ -63,9 +63,9 @@ It will produce a list of fx files, one for each shader variant used by the .dae
 It gives us the shader parameter for the shadow. Those are the ones we will copy in Maya for the ed8_chr.fx file applied to the shadow material.
 
 Note that we know #7D5 is used for the shadow because the DummyShaderCreator produces a txt file called materials.txt which links each material to its shader:\
-![image](https://user-images.githubusercontent.com/69110695/186448563-4bcb6738-de7e-43b8-aeb6-76bf5b618cf7.png)\
-"kage" meaning shadow, and taking the "skinned" one, you get #7D5.
-We will also use a default shader in the rest of the process, the default one we will use will be S_body_02 => dummy_ed8_chr.fx#70383B1F055B497FED41D254E2A3F060.fx, so grab this file, we will need it later. If you didn't unpack the same pkg than me, just grab one of the shaders used for the body in general. We only need something generic that will not mess up the model too much, because we will not be making a shader for each material. Normally you wouldn't need a default shader as you would make a shader for each material of your model, but for this tutorial we just go the easy way, and only make one shader for the shadow, and a default one for the rest of the materials.
+![image](https://user-images.githubusercontent.com/69110695/186452310-2845bf74-b414-4c04-9f2c-166ce8c17652.png)\
+"shadow_collada" (the las one) gives you #7D5.
+We will also use a default shader in the rest of the process, the default one we will use will be body_skin => ed8_chr.fx#F797E04B6E5A5AC069D06B3241589336, so grab the dummy fx corresponding to that file, we will need it later. If you didn't unpack the same pkg than me, just grab one of the shaders used for the body in general. We only need something generic that will not mess up the model too much, because we will not be making a shader for each material. Normally you wouldn't need a default shader as you would make a shader for each material of your model, but for this tutorial we just go the easy way, and only make one shader for the shadow, and a default one for the rest of the materials.
 
 We provide a generic ed8_chr.fx dummy shader without any code in it, only parameters. Well, technically the current version has some code in there but we don't care about it, we only need the switches.\
 The trick is that we will be using existing shaders from Cold Steel that were already compiled by the developers. In Maya, we are just using empty shaders to set the parameters in the output dae.
@@ -118,7 +118,7 @@ The "Files of type" field must be set to COLLADA exporter (not DAE_FBX export)\
 It might take some time, the file might be quite large, but we can now proceed to the next step.
 # Conversion to phyre format
 Now we will use the CSIVAssetImportTool to produce the .dae.phyre and dds.phyre to later be packaged into a pkg. To do this, move Van's dae and all of his textures next to CSIVAssetImportTool.exe.
-
+For this part, we have a very specific environment to set up. We have to match the file structure used when packaging the original assets, so let's first take a look at a generic asset_D3D11.xml file as you can find in any PKG.\
 
 
 
