@@ -44,22 +44,30 @@ You can hide that mesh by selecting the kage one and CTRL + H.\
 Note: if any texture looks wrong, you might want to convert them to DDS BC1.\
 Right now, we don't really care, as the only thing we will be doing is applying a shader to each material.(Actually only she shadow, because it is a tedious process).
 
+Something that might reveal important later, is that some of the Kuro character models have too many bones to import correctly in Cold Steel. There is a hardcoded limit of bones per model that you need to respect, otherwise some bones will be removed without the associated weights being remapped, leading to animation issues. The only solution we found was to manually remove a few "non important" bones, and remap the vertexes they affected to another bone, close to the one being removed.
+
 # Applying shaders
+Shaders are by far the most complex part of the process, so read carefully this section.
 
 The very first step is to select existing shaders from original Cold Steel models. We will select one for the shadow and will only do
 one material for this tutorial, because it is a very tedious process. Normally you would do all materials.
 The shader used for shadow is "ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522.phyre", which is available in a lot of characters' PKGs.\
 ![image](https://user-images.githubusercontent.com/69110695/186251155-2c5fd0e6-17ed-4fdf-86c0-fda12cbdc68e.png)\
-(Example here, it is taken from a Rean DLC pkg)
+(Example here, it is taken from a Rean DLC pkg)\
 
-We will keep this file for later, but first, we need to open the .dae.phyre which is using this shadow shader with the PhyreDummyShaderCreator.
+So first, we need to open the .dae.phyre which is using this shadow shader with the PhyreDummyShaderCreator.
 To do that, just drag and drop the .dae.phyre onto the PhyreDummyShaderCreator executable.\
 ![DummyShader](https://user-images.githubusercontent.com/69110695/186252733-b02b9a8e-c4ea-42d5-9c86-c15204d103de.gif)\
 It will produce a list of fx files, one for each shader variant used by the .dae.phyre. The one we will open with notepad is the shadow one, #7D5.\
 ![image](https://user-images.githubusercontent.com/69110695/186252849-14262bc6-692d-490c-95c1-3ffaed4dde18.png)\
 It gives us the shader parameter for the shadow. Those are the ones we will copy in Maya for the ed8_chr.fx file applied to the shadow material.
 
-We provide the ed8_chr.fx dummy shader without any code in it, only parameters. Well technically the current version has some code in there but we don't care about it, we only need the switches.\
+Note that we know #7D5 is used for the shadow because the DummyShaderCreator produces a txt file called materials.txt which links each material to its shader:\
+![image](https://user-images.githubusercontent.com/69110695/186448563-4bcb6738-de7e-43b8-aeb6-76bf5b618cf7.png)\
+"kage" meaning shadow, and taking the "skinned" one, you get #7D5.
+We will also use a default shader in the rest of the process, the default one we will use will be S_body_02 => dummy_ed8_chr.fx#70383B1F055B497FED41D254E2A3F060.fx, so grab this file, we will need it later. If you didn't unpack the same pkg than me, just grab one of the shaders used for the body in general. We only need something generic that will not mess up the model too much, because we will not be making a shader for each material. Normally you wouldn't need a default shader as you would make a shader for each material of your model, but for this tutorial we just go the easy way, and only make one shader for the shadow, and a default one for the rest of the materials.
+
+We provide a generic ed8_chr.fx dummy shader without any code in it, only parameters. Well, technically the current version has some code in there but we don't care about it, we only need the switches.\
 The trick is that we will be using existing shaders from Cold Steel that were already compiled by the developers. In Maya, we are just using empty shaders to set the parameters in the output dae.
 
 So in order to do that, move the COLLADA.mll file corresponding to your Maya version to the Maya/bin/plug-ins folder. You also should switch
@@ -109,6 +117,8 @@ The "Files of type" field must be set to COLLADA exporter (not DAE_FBX export)\
 ![image](https://user-images.githubusercontent.com/69110695/186264545-eaafbf98-cf71-408b-9903-053bc9c39e27.png)\
 It might take some time, the file might be quite large, but we can now proceed to the next step.
 # Conversion to phyre format
+Now we will use the CSIVAssetImportTool to produce the .dae.phyre and dds.phyre to later be packaged into a pkg. To do this, move Van's dae and all of his textures next to CSIVAssetImportTool.exe.
+
 
 
 
