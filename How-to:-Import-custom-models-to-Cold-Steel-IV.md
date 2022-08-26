@@ -1,3 +1,5 @@
+## This guide is put on hold for an undetermined amount of time as I am not able to complete it.
+
 # Introduction
 This page is here to guide you in the process of adding custom models to Cold Steel IV. It is currently one of the most complex operations in modding as it involves several steps, and is still at a somewhat early stage.
 The guide will lead you to insert Van Arkride from Kuro no Kiseki to CSIV, but in a very rough state. He will not be able to fight or doing anything more than running on the field.
@@ -11,7 +13,11 @@ The current process includes the following steps in chronological order:
 - Updating the shader names in it
 - Using Ouroboros' ED84 decompiler, scripting the Idle and Running animations.
 
-Note that this guide could see an extension of it later if we find the time, where we would discuss how to reproduce craft attacks using camera control commands through ani script editing.
+Note that this process is extremely tedious and unecessarily convoluted but that's all we have.
+
+# The environment
+The best advice I can give after several issues and wasted time and frustration about file paths, is that you should work in a single folder, for example called "Work Folder", consisting of a "shaders" folder, where you will also put ED9AssetExporter, but also the CSIVAssetImportTool.
+The pictures in this guide might not reflect that, because while writing this guide I was not fully aware of all the constraints. But at least the text should be up to date.
 
 # Obtaining the model
 To extract Van's model from Kuro no Kiseki game files, we will be using [KuroTools mdl exe](https://github.com/nnguyen259/KuroTools/releases/download/v1.2.1/KuroTools.v1.2.1.zip).\
@@ -44,22 +50,30 @@ You can hide that mesh by selecting the kage one and CTRL + H.\
 Note: if any texture looks wrong, you might want to convert them to DDS BC1.\
 Right now, we don't really care, as the only thing we will be doing is applying a shader to each material.(Actually only she shadow, because it is a tedious process).
 
+Something that might get important later, is that some of the Kuro character models have too many bones to import correctly in Cold Steel. There is a hardcoded limit of bones per model that you need to respect, otherwise some bones will be removed without the associated weights being remapped, leading to animation issues. The only solution we found was to manually remove a few "non important" bones, and remap the vertexes they affected to another bone, close to the one being removed.
+
 # Applying shaders
+Shaders are by far the most complex part of the process, so read carefully this section.
 
 The very first step is to select existing shaders from original Cold Steel models. We will select one for the shadow and will only do
 one material for this tutorial, because it is a very tedious process. Normally you would do all materials.
 The shader used for shadow is "ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522.phyre", which is available in a lot of characters' PKGs.\
 ![image](https://user-images.githubusercontent.com/69110695/186251155-2c5fd0e6-17ed-4fdf-86c0-fda12cbdc68e.png)\
-(Example here, it is taken from a Rean DLC pkg)
+(Example here, it is taken from a Rean DLC pkg)\
 
-We will keep this file for later, but first, we need to open the .dae.phyre which is using this shadow shader with the PhyreDummyShaderCreator.
+So first, we need to open the .dae.phyre which is using this shadow shader with the PhyreDummyShaderCreator.
 To do that, just drag and drop the .dae.phyre onto the PhyreDummyShaderCreator executable.\
 ![DummyShader](https://user-images.githubusercontent.com/69110695/186252733-b02b9a8e-c4ea-42d5-9c86-c15204d103de.gif)\
 It will produce a list of fx files, one for each shader variant used by the .dae.phyre. The one we will open with notepad is the shadow one, #7D5.\
 ![image](https://user-images.githubusercontent.com/69110695/186252849-14262bc6-692d-490c-95c1-3ffaed4dde18.png)\
 It gives us the shader parameter for the shadow. Those are the ones we will copy in Maya for the ed8_chr.fx file applied to the shadow material.
 
-We provide the ed8_chr.fx dummy shader without any code in it, only parameters. Well technically the current version has some code in there but we don't care about it, we only need the switches.\
+Note that we know #7D5 is used for the shadow because the DummyShaderCreator produces a txt file called materials.txt which links each material to its shader:\
+![image](https://user-images.githubusercontent.com/69110695/186452310-2845bf74-b414-4c04-9f2c-166ce8c17652.png)\
+"shadow_collada" (the las one) gives you #7D5.
+We will also use a default shader in the rest of the process, the default one we will use will be body_skin => ed8_chr.fx#F797E04B6E5A5AC069D06B3241589336, so grab the dummy fx corresponding to that file, we will need it later. Also grab the cgfx version of it. If you didn't unpack the same pkg than me, just grab one of the shaders used for the body in general. We only need something generic that will not mess up the model too much, because we will not be making a shader for each material. Normally you wouldn't need a default shader as you would make a shader for each material of your model, but for this tutorial we just go the easy way, and only make one shader for the shadow, and a default one for the rest of the materials.
+
+We provide a generic ed8_chr.fx dummy shader without any code in it, only parameters. Well, technically the current version has some code in there but we don't care about it, we only need the switches.\
 The trick is that we will be using existing shaders from Cold Steel that were already compiled by the developers. In Maya, we are just using empty shaders to set the parameters in the output dae.
 
 So in order to do that, move the COLLADA.mll file corresponding to your Maya version to the Maya/bin/plug-ins folder. You also should switch
@@ -70,6 +84,7 @@ Once Maya is restarted, you need to open the plugins manager (Windows > Preferen
 ![image](https://user-images.githubusercontent.com/69110695/186244862-e15d4b3c-1097-4476-b749-0b80ae77e3da.png)\
 Now you will be able to import .fx files and set the parameters for each material. As explained before, for this tutorial we will only do the shadow material.
 
+Before doing anything more, make sure that your ed8_chr.fx file is put inside the shaders folder inside your work folder.
 In Hypershade (Windows > Rendering Editors > Hypershade), select the chr_shadow material.\
 ![image](https://user-images.githubusercontent.com/69110695/186253758-7726a20f-71c7-4b04-9677-ab61946b4355.png)
 On the right (The attribute editor), instead of "Lambert", select colladadx11Shader1.\
@@ -86,7 +101,7 @@ Once this is done, close this section and open the Material Parameters > Uniform
 ![image](https://user-images.githubusercontent.com/69110695/186258877-5581dfed-0e5b-4e92-9da3-65dbc59de37a.png)\
 We will now port all the values obtained from the dummy fx file:\
 ![image](https://user-images.githubusercontent.com/69110695/186259223-1d1ba4ec-8f0c-4503-9df5-43876820bc1c.png)\
-Including the chr_shadow_conv.dds texture that will be used for the Texture2D parameter called DiffuseMapSampler. You will find this texture in any character PKG after conversion from .dds.phyre to .dds.
+Including the chr_shadow_conv.dds texture that will be used for the Texture2D parameter called DiffuseMapSampler. You will find this texture in any character PKG after conversion from .dds.phyre to .dds. However, you must first put the chr_shadow_conv.dds inside the folder where you store all the other textures; if you follow this guide, that would be ED9AssetConverter. Once you did that, select chr_shadow_conv from that folder.
 For the half4 parameters, they use a color + a ".w" component". 
 You set the color in RGB value which will deal with the first 3 values and you set the .w to the fourth one.\
 ![image](https://user-images.githubusercontent.com/69110695/186262665-387a709a-e2c8-4dfe-8845-177c0f1983e5.png)\
@@ -103,12 +118,74 @@ of them has a different, custom shader.
 
 # Export to dae
 Now that the shader(s) have been taken care of, we will export the model to dae, which is the format used by the game.\
+A very important step is to gather all your texture file
 To do this, go to File > Export All, create a new folder where we will extract the model, and set the export parameters like this:\
 ![image](https://user-images.githubusercontent.com/69110695/186264413-fb724f85-60bd-4b08-af4f-e0c40138a148.png)\
 The "Files of type" field must be set to COLLADA exporter (not DAE_FBX export)\
 ![image](https://user-images.githubusercontent.com/69110695/186264545-eaafbf98-cf71-408b-9903-053bc9c39e27.png)\
-It might take some time, the file might be quite large, but we can now proceed to the next step.
+Also, it is EXTREMELY IMPORTANT for you to export the .dae to the same folder where all your textures were located. If you used ED9AssetConverter to extract the model, then you need to export the dae to the folder containing ED9AssetConverter.exe, where all textures and fbx are located.
+This is because the path of each texture in the dae is relative to the export location, but also because of an annoying constraint of the CS4 importer tool that requires all textures to be in the same folder than the model.
+
+When the file has finished exporting, you can open the .dae with notepad and check if all DDS files have their path in the same folder than the dae, like this:\
+![image](https://user-images.githubusercontent.com/69110695/186463069-5968a544-4061-4055-8357-3ce7678cec6c.png)\
+And the same should go for the .fx file:\
+![image](https://user-images.githubusercontent.com/69110695/186469265-15429cb1-7cf5-4b68-a9b5-3c46a9e31db9.png)
+
 # Conversion to phyre format
+Now we will use the CSIVAssetImportTool to produce the .dae.phyre and dds.phyre to later be packaged into a pkg. So if you respected my advice back at the beginning, Van's dae and all of his textures should be next to CSIVAssetImportTool.exe.
+Remember that we have a shaders folder in it.
+This folder is where you will put the default shader dummy fx file and cgfx that we selected (the body one) and the ed8_chr.fx file.\
+![image](https://user-images.githubusercontent.com/69110695/186469508-22ff9371-9f14-4d01-89e6-daea7f6e8236.png)
+
+The folder should look like this (after getting rid of ED9AssetConverter, the fbx, and the model folder):\
+![image](https://user-images.githubusercontent.com/69110695/186470131-879f7917-e03a-4146-a9a4-5c28f09b00f3.png)
+
+Now, just drag and drop van.dae onto Process.bat.
+It will create a D3D11 folder containing the textures as .dds.phyre and the model as .dae.phyre. It also contains a folder called shaders with 
+5 shaders, one is the shadow one and the other fours come from the default shader (the body one).\
+![image](https://user-images.githubusercontent.com/69110695/186470773-f36a90e4-45c1-4337-ab1c-61384080f6b2.png)
+
+The content is almost ready to be packaged, except that we now need to replace the shaders with actual ones from Cold Steel. Normally you should have saved somewhere the original shadow .fx.phyre file, as well as the body .fx.phyre. Those two are the only shaders we will need.
+However we need to update all references to the dummy shader inside the .dae.phyre with the references to the original shaders we will be using, and this can only be done in a hex editor.
+
+So open van.dae.phyre in a hex editor, and look for ".fx". You will find a section in the file where all the shaders reference are stored.\
+![image](https://user-images.githubusercontent.com/69110695/186471579-6aacefc8-8a42-4c43-a8db-6d91e65deab3.png)
+
+Every shader is separate from the other by a 00 byte. We will replace all the "dummy_...." shader with our original body shader, which was called
+"ed8_chr.fx#F797E04B6E5A5AC069D06B3241589336". However, we also need to make sure the file size doesn't change, so all the bytes you will remove needs to be replaced with 0 at the end of the path to ensure that. Example here with the first path:\
+![image](https://user-images.githubusercontent.com/69110695/186472417-18386ef8-a956-4965-b345-2cad437cb4b0.png)\
+We removed "dummy_" and the whole hash code at the end of the path, added zeros at the end of the path to ensure the file size remains unchanged.
+This annoying process is necessary as the phyre file has a lot of pointers and we don't want to make them address the wrong thing.
+Repeat the same process for all dummy shaders.\
+![image](https://user-images.githubusercontent.com/69110695/186480461-785e467d-7c88-4398-8c30-283c3330bfc4.png)\
+Once this is done, the last shader remains: the custom one. In our situation where we only had one custom shader added through Maya, it is simple to guess that this shader is the shadow one. But if you really went through the process of creating a shader for all materials, it can be a bit difficult to link them to their original shaders. The only way we currently have is to open van.dae.phyre with the PhyreDummyShaderCreator. It will generate a list of fx files with their parameters, that you can link to the original fx files you copied in the first place by looking at the content of the .fx files. If the parameters are the same in the same order, then both files are compatible, and you can replace the new path with the name of the original shader.
+For example, for the shadow shader, here is what we obtain by opening van.dae.phyre with the PhyreDummyShaderCreator:\
+![image](https://user-images.githubusercontent.com/69110695/186474133-174eaece-fb59-4649-b0d9-1fffe17cebf6.png)
+By comparing the original shader #7D5 used for the shadow with the new shader used for the shadow, we can see that both fx file have the same content:\
+![image](https://user-images.githubusercontent.com/69110695/186474907-6f72be65-e214-4008-bc34-997ab3256f3e.png)\
+meaning that they are compatible. Thus we will replace the name of the new shadow shader #F60 with the name of the old shadow shader #7D5:\
+![image](https://user-images.githubusercontent.com/69110695/186480547-97fee8a3-c9a1-486c-be6d-c75620a23136.png)
+
+# Preparing the PKG
+
+Now that all files are prepared, we need to pack them into a pkg. This involves creating a new folder called C_CHR000 (we will replace Rean), and writing a new asset_D3D11.xml.
+So first, create the folder, and put all the dae.phyre and dds.phyre, as well as a asset_D3D11.xml extracted from a random character PKG from CS4 (doesn't matter who).
+![image](https://user-images.githubusercontent.com/69110695/186475658-75354a43-1849-436c-a69d-be0c3a8c92e0.png)
+You also need to get the original shaders, the one for the shadow (which will be in the pkg you first unpacked, and is named #7D5), and the one for the body (should be in the same pkg, mine was #F79.
+The final content of the folder should look like this:\
+![image](https://user-images.githubusercontent.com/69110695/186476189-b14401d3-e9b4-417f-bbce-a6a3d5989db7.png)
+
+Finally, we need to change the xml file so that it matches our new pkg content.
+
+
+
+
+
+
+
+
+
+
 
 
 
