@@ -38,11 +38,11 @@ As shown in the table above, we need the audio to be in OGG Vorbis format and sa
 
 If we open "The first Waltz" in audacity, we can see that the sample rate of the file is 48kHz so we need to change it.
 
-![Audacity screenshot showing a sample rate of 48000Hz for ed8521.opus](img/bgm/howto-audacity-samplerate.png)
+!img[Audacity screenshot showing a sample rate of 48000Hz for ed8521.opus](img/bgm/howto-audacity-samplerate.png)
 
 To do that, we select `Tracks > Resample` from the menu, choose a new sample rate of 44100 Hz and press Ok.
 
-![Audacity screenshot showing the resample menu with the option for a sample rate of 44100 Hz selected][img/bgm/howto-audacity-resample.png]
+!img[Audacity screenshot showing the resample menu with the option for a sample rate of 44100 Hz selected][img/bgm/howto-audacity-resample.png]
 
 After a second or so, audacity should be done.
 We can now theoretically export the file and use it in the game and it will play back, but we should do two more things:
@@ -57,7 +57,7 @@ Second, we need to add loop metadata, but first we need to find the loop.
 
 To find the loop information from the Cold Steel 3 track run `opusinfo ed8521.opus` in terminal:
 
-![opusinfo showing various information, including the line `loops=270934-6238939`](howto-opustools-loop.png)
+!img[opusinfo showing various information, including the line `loops=270934-6238939`](howto-opustools-loop.png)
 
 The `User comments section` tells us the loop begins at sample number 270934 and ends at sample number 6238939.
 Since we resampled the track, this will be incorrect because the sample number refers to the original sampling rate.
@@ -74,7 +74,7 @@ Before doing this, make sure to save the project.
 Navigate to the start of the frame, i.e. sample 248920.
 Also make sure that the project sample rate matches the target sample rate of the track.
 
-![a screenshot of audacity with the cursor at sample 248920 and project sample rate at 44100 Hz](howto-audacity-select-sample.png)
+!img[a screenshot of audacity with the cursor at sample 248920 and project sample rate at 44100 Hz](howto-audacity-select-sample.png)
 
 Then select everything before that sample and delete it.
 
@@ -91,7 +91,7 @@ Now we need to add the loop metadata.
 In this case, we can do it directly in audacity:
 Select `Edit > Metada` from the menu and add tags `LOOPSTART` with value `248920` and `LOOPLENGTH` with value `5483105`.
 
-![screenshot of the audacity metadata editor where the two comments LOOPSTART and LOOPLENGTH are highlighted](howto-audacity-metadata.png)
+!img[screenshot of the audacity metadata editor where the two comments LOOPSTART and LOOPLENGTH are highlighted](howto-audacity-metadata.png)
 
 ## Finish
 
