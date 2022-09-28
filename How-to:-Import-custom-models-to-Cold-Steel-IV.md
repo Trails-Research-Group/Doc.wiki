@@ -94,7 +94,7 @@ Note that we know #7D5 is used for the shadow because the DummyShaderCreator pro
 We provide a generic ed8_chr.fx dummy shader without any code in it, only parameters, as explained in the shader intro section. Well, technically the current version has some code in there but we don't care about it (some leftover stuff), we only need the switches.\
 The trick is that we will be using existing shaders from Cold Steel IV that were already compiled by the developers. In Maya, we are just using empty shaders to set the parameters in the output dae.
 
-So in order to do that, move the COLLADA.mll file corresponding to your Maya version to the Maya/bin/plug-ins folder. You also should switch
+So in order to do that, move the COLLADA.mll file corresponding to your Maya version [get it here](https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/ColladaMayaExporter.zip) to the Maya/bin/plug-ins folder. You also should switch
 the rendering engine to DirectX11 (Windows > Preferences):\
 ![image](https://user-images.githubusercontent.com/69110695/186246925-26a795ef-2e66-4bdd-8a65-ef1bdb515dd3.png)\
 Then restart Maya.
