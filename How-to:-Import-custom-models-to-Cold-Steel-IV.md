@@ -170,7 +170,7 @@ The folder should look like this (after getting rid of ED9AssetConverter, the fb
 
 Now, just drag and drop van.dae onto Process.bat.
 It will create a D3D11 folder containing the textures as .dds.phyre and the model as .dae.phyre. It also contains a folder called shaders with 
-5 shaders, one is the shadow one and the other fours come from the default shader (the body one).\
+multiple shaders (the ones on the picture might not reflect yours).\
 ![image](https://user-images.githubusercontent.com/69110695/186470773-f36a90e4-45c1-4337-ab1c-61384080f6b2.png)
 # Updating shader paths
 In the following section, you will see "dummy_..." .fx files; if you followed the guide and replaced the shaders for each material, you don't have those. So don't pay attention to those especially, you just need to know how to update the shader paths in the dae.phyre.
