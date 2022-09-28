@@ -7,7 +7,7 @@ The guide will hopefully lead you to insert Van Arkride from Kuro no Kiseki to C
 The current process includes the following steps in chronological order:
 - Obtaining the model to import (Van Arkride) as a FBX file
 - Importing it in Maya 2015/2016/2017/2018
-- Creating the dummy shaders, then applying them to Van's materials in Maya (including his shadow shader)
+- Applying shaders to Van's materials in Maya (including his shadow shader)
 - Exporting Van to .dae using the ColladaMaya plugin
 - Importing Van in CSIV using CSIVAssetImportTool to obtain a .dae.phyre file
 - Updating the shader names in it
