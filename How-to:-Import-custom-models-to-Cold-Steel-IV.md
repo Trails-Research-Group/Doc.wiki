@@ -18,9 +18,10 @@ However we will stop here due to the complexity of the process. Normally you wou
 Also note that due to multiple crashes with Maya and me unable to complete it, I can't provide more explanations that what is on this guide. You are free to contribute if you make any new finding or have anything new to bring to this process though, but I won't be able to help you further than this guide since I don't have all the answers myself nor am I sufficiently familiar with the process to help, in fact.
 
 # The environment
-The best advice I can give after several issues and wasted time and frustration about file paths, is that you should work in a single folder, for example called "Work Folder", consisting of a "shaders" folder, where you will also put ED9AssetExporter, but also the CSIVAssetImportTool.
-The pictures in this guide might not reflect that, because while writing this guide I was not fully aware of all the constraints. But at least the text should be up to date.
-
+The best advice I can give after several issues and wasted time and frustration about file paths, is that you should work in a single folder, for example called "WorkFolder", consisting of a "shaders" folder, where you will also put ED9AssetExporter, but also the CSIVAssetImportTool.
+The pictures in this guide might not reflect that, because while writing this guide I was not fully aware of all the constraints. But at least the text should be up to date.\
+Also note that a WorkFolder example with all the necessary tools is available [here](https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/WorkFolder.zip)\
+You will also find a reference document that can help you pinpoint the most often used shaders in CSIV, inside a txt called [Chr.Shaders.txt](https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/Chr.Shaders.txt)
 # Obtaining the model
 To extract Van's model from Kuro no Kiseki game files, we will be using [KuroTools mdl exe](https://github.com/nnguyen259/KuroTools/releases/download/v1.2.1/KuroTools.v1.2.1.zip).\
 First we search for Van's model file which is called chr0000.mdl. We will also grab his run (chr0000_mot_run.mdl) and idle (chr0000_mot_wait.mdl) animations. All the mdls are located in "THE LEGEND OF HEROES KURO NO KISEKI\c\asset\common\model".
