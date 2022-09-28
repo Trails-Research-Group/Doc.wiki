@@ -71,8 +71,8 @@ This means our ed8_chr.fx file doesn't contain any code. Even if it the same set
 In this guide, I will first explain how to parameterize a shader the whole way in Maya copying the parameter values of the original shader manually, then explain how to use the "presets" (or custom switches) that were added to simplify the process a bit. This is for the sake of understanding what is going on.
 # Applying shaders
 
-The very first step is to select existing shaders from original Cold Steel models. We will select one for the shadow and will only do
-one material for this tutorial, because it is a very tedious process. Normally you would do all materials.
+The very first step is to select existing shaders from original Cold Steel IV models. For this we will use the reference document that we provide that lists the usual shaders that are used for each part of the body. Note that if a shader is not listed here (for example, one not used in character models), you can still use it but it will require going through the "manual parameter setting method".\
+Anyway, let's start with the shadow shader.\
 The shader used for shadow is "ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522.phyre", which is available in a lot of characters' PKGs.\
 ![image](https://user-images.githubusercontent.com/69110695/186251155-2c5fd0e6-17ed-4fdf-86c0-fda12cbdc68e.png)\
 (Example here, it is taken from a Rean DLC pkg)\
@@ -87,10 +87,9 @@ It gives us the shader parameter for the shadow. Those are the ones we will copy
 Note that we know #7D5 is used for the shadow because the DummyShaderCreator produces a txt file called materials.txt which links each material to its shader:\
 ![image](https://user-images.githubusercontent.com/69110695/186452310-2845bf74-b414-4c04-9f2c-166ce8c17652.png)\
 "shadow_collada" (the las one) gives you #7D5.
-We will also use a default shader in the rest of the process, the default one we will use will be body_skin => ed8_chr.fx#F797E04B6E5A5AC069D06B3241589336, so grab the dummy fx corresponding to that file, we will need it later. Also grab the cgfx version of it. If you didn't unpack the same pkg than me, just grab one of the shaders used for the body in general. We only need something generic that will not mess up the model too much, because we will not be making a shader for each material. Normally you wouldn't need a default shader as you would make a shader for each material of your model, but for this tutorial we just go the easy way, and only make one shader for the shadow, and a default one for the rest of the materials.
 
-We provide a generic ed8_chr.fx dummy shader without any code in it, only parameters. Well, technically the current version has some code in there but we don't care about it, we only need the switches.\
-The trick is that we will be using existing shaders from Cold Steel that were already compiled by the developers. In Maya, we are just using empty shaders to set the parameters in the output dae.
+We provide a generic ed8_chr.fx dummy shader without any code in it, only parameters, as explained in the shader intro section. Well, technically the current version has some code in there but we don't care about it (some leftover stuff), we only need the switches.\
+The trick is that we will be using existing shaders from Cold Steel IV that were already compiled by the developers. In Maya, we are just using empty shaders to set the parameters in the output dae.
 
 So in order to do that, move the COLLADA.mll file corresponding to your Maya version to the Maya/bin/plug-ins folder. You also should switch
 the rendering engine to DirectX11 (Windows > Preferences):\
@@ -109,6 +108,11 @@ And then below, select the provided ed8_chr.fx.
 
 Here is the hard part. Once the fx is selected, a few sections appears.\
 ![image](https://user-images.githubusercontent.com/69110695/186258285-04cb4f15-d1ec-4be5-9c02-5dcb6f8806ab.png)\
+Note that the name of the material changed to a generic collada shader one. In order to keep track of all materials, I recommend renaming the material back to its original name:\
+![image](https://user-images.githubusercontent.com/69110695/192743266-bb418a49-009c-4eb2-9efb-2cc38020b52c.png)
+
+# The manual process of setting parameters
+The following process is time consuming but allows you more control over the switches. I don't recommend using it but recommend reading it to understand a bit more how shaders work.\
 You will first open the Material Switches one, and proceed to select every switches (every parameter name, if you want) that is present
 in the dummy shader file we created for the shadow previously (and opened in notepad).
 When you reach the "sampler" part after BloomIntensity, instead of activating all Samplers, just tick the "Activate Samplers" box, which will take care of all of them. Finally, the last one you want to tick is the Texture2D (the last line of the dummy fx file), DiffuseMapSampler.\
@@ -128,9 +132,14 @@ You should finally obtain something like this:\
 ![image](https://user-images.githubusercontent.com/69110695/186262895-a41f15a8-1e83-4d6a-be0e-2c6e5dcdd4e0.png)\
 where file1 is chr_shadow_conv.dds.
 
-OK, that's one material done, now do all the others!...For this tutorial, we will stop here.\ 
-But you get the idea: the same process has to be gone through for all the materials so that each\
-of them has a different, custom shader.
+OK, that's one material done, now do all the others!...Except we will now use predefined set of parameters to speed it up a bit.\
+# The manual, but easier way to use shaders
+We will now redo the shadow shader. Start by selecting the collada fx shader like in the previous step. However, when selecting the switches, you now only have to select one switch, which is "ed8_chr.fx#7D5B6A":\
+![image](https://user-images.githubusercontent.com/69110695/192744046-014035a2-c508-4051-8c71-59758166da06.png)\
+This will automatically apply generic values for the shadow shaders and add the correct parameters. You can tune them later if you realize values don't work well in game, but usually they do work.
+![image](https://user-images.githubusercontent.com/69110695/192744166-ae24eb09-03f7-44fb-a34b-e4f1ca32367f.png)\
+However, you still have to retrieve the original texture for the shadow like in the previous step, assigning the texture to the DiffuseMapSampler parameter.\
+Once this material is done, you will need to repeat the same process for each material of the model. We provide a reference document called Chr Shaders that contains the names of the usual shaders used for the characters, with Skin and Unskinned versions. This will help you select the correct switch to apply for each material (Select the Skinned one when available in the switch materials panel).
 
 # Export to dae
 Now that the shader(s) have been taken care of, we will export the model to dae, which is the format used by the game.\
