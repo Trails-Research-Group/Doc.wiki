@@ -51,7 +51,7 @@ When enabling the texture, nothing really shows up. It is because Van's shadow i
 You can hide that mesh by selecting the kage one and CTRL + H.\
 ![image](https://user-images.githubusercontent.com/69110695/186008758-403e6306-bd17-4736-89c6-5eb5ef1e85cd.png)\
 Note: if any texture looks wrong, you might want to convert them to DDS BC1.\
-Right now, we don't really care, as the only thing we will be doing is applying a shader to each material.(Actually only she shadow, because it is a tedious process).
+Right now, we don't really care, as the only thing we will be doing is applying a shader to each material.
 
 Something that might get important later, is that some of the Kuro character models have too many bones to import correctly in Cold Steel. There is a hardcoded limit of bones per model that you need to respect, otherwise some bones will be removed without the associated weights being remapped, leading to animation issues. The only solution we found was to manually remove a few "non important" bones, and remap the vertexes they affected to another bone, close to the one being removed.
 
