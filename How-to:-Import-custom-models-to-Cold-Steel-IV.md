@@ -147,7 +147,7 @@ Once this material is done, you will need to repeat the same process for each ma
 # Export to dae
 Now that the shader(s) have been taken care of, we will export the model to dae, which is the format used by the game.\
 A very important step is to gather all your texture file
-To do this, go to File > Export All, create a new folder where we will extract the model, and set the export parameters like this:\
+To do this, go to File > Export All, and set the export parameters like this:\
 ![image](https://user-images.githubusercontent.com/69110695/186264413-fb724f85-60bd-4b08-af4f-e0c40138a148.png)\
 The "Files of type" field must be set to COLLADA exporter (not DAE_FBX export)\
 ![image](https://user-images.githubusercontent.com/69110695/186264545-eaafbf98-cf71-408b-9903-053bc9c39e27.png)\
