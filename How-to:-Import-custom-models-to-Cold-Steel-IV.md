@@ -183,7 +183,7 @@ This part is actually the hardest part to understand. As explained before, the s
 To do this, we need to ensure that ALL the shaders in the dae that are replaced have the SAME exact number of parameters, with the same type, and written in the same order, than the original Cold Steel IV shaders. Otherwise, the game will certainly crash.
 
 To be more concrete I will show an example of what you could have obtained for the .dae.phyre at this stage. First open your .dae.phyre with a hex editor and look for the text ".fx".\
-![image](https://user-images.githubusercontent.com/69110695/193453279-3e726689-1500-4e61-adb1-2004fcce6f9a.png)\
+![image](https://user-images.githubusercontent.com/69110695/193463144-969fb9f1-da46-4368-9402-103282efc3eb.png)\
 This shows you the section where all the references to the shaders are written. Right now the shaders that are written here are our ed8_chr.fx shader variants that don't contain any code! That's why we need to replace them with the shaders from the original game.
 
 To know which name to give to each shader, you can run the PhyreDummyCreator with your new .dae.phyre.
@@ -209,10 +209,10 @@ Anyway, I suggest opening the material list txt and try linking with the shaders
 
 So, in order to do that, reopen the .dae.phyre with a hex editor and renavigate to the .fx section shown previously.
 Now it is only a matter of replacing the hashcode with the one of the original cold steel shaders using the notepad file you wrote before.
-For the shadow specifically, here's what you have:
-![image](https://user-images.githubusercontent.com/69110695/193458498-5cf88a17-0df9-413a-a841-d954bd773afe.png)\
-You will want to replace CE09E5FEED04015F703B4B955C73BCF2 with 7D5B6AA14716CB4C48A6EB8A4185E522 like this:
-![image](https://user-images.githubusercontent.com/69110695/193458544-23815c7c-48f8-497e-bc80-adee426c0633.png)\
+For the shadow specifically, here's what you have:\
+![image](https://user-images.githubusercontent.com/69110695/193463230-e48b9752-9c5b-4a37-a72c-a66ee77fe99c.png)\
+You will want to replace CE09E5FEED04015F703B4B955C73BCF2 with 7D5B6AA14716CB4C48A6EB8A4185E522 like this:\
+![image](https://user-images.githubusercontent.com/69110695/193463254-3bb29c6c-809e-45d2-bcfc-1f3609ff170f.png)\
 Repeat the operation for all shaders. 
 
 Finally, keep in mind that you CAN'T insert or remove existing byte, only replace them, as the file is filled with pointers. So keep the filesize in mind and make sure it doesn't change.
@@ -230,9 +230,10 @@ The important part is the asset_D3D11.xml. Depending on what was your environmen
 In the .dae.phyre, all the texture and shader paths are relative to data/D3D11/, that means you need to keep this part of the path
 in the asset XML and add the rest of the path found in the .dae.phyre.
 
-![explanationsAssets](https://user-images.githubusercontent.com/69110695/193461290-6440a89a-190e-4312-90e4-ed4f0bdc91bb.png)\
-On the right of the picture, you can see how the path for textures (the first highlighted text) and shaders (the second) might look like. If you put the .fx shader in a shaders folder, the path might be shaders/ed8_chr.fx#1A1C4B17FE2E4C7A145AFD2E2457D2B9 instead of ed8_chr.fx#1A1C4B17FE2E4C7A145AFD2E2457D2B9.
-It is actually MANDATORY to have the shaders in a "shaders" folder at the compilation, since the already compiled cold steel shaders reference themselves inside a shader folder 
+
+![explanationsAssets](https://user-images.githubusercontent.com/69110695/193463446-e817c88b-6307-4b81-98a5-4dbd9da84457.png)\
+On the right of the picture, you can see how the path for textures (the first highlighted text) and shaders (the second) might look like. 
+It is actually **MANDATORY** to have the shaders in a "shaders" folder at the compilation, since the already compiled cold steel shaders reference themselves inside a "shaders" folder 
 ![image](https://user-images.githubusercontent.com/69110695/193462298-76886fd2-697e-427d-aa40-8c0ff25c10bc.png)
 
 Just add that path right after data/D3D11/ in the asset xml. 
@@ -240,8 +241,6 @@ Just add that path right after data/D3D11/ in the asset xml.
 Do that for all textures and shaders (the dae should follow the original path which would be "data/D3D11/chr/chr/XXXXXX", which matches with the location of the .inf file in the game folder
  
 ![image](https://user-images.githubusercontent.com/69110695/193460658-987179d3-4485-402f-aa0c-f766a3873d89.png)\
-On the example above, where there is no shaders folder, the path in the XML should look like this:\
-![image](https://user-images.githubusercontent.com/69110695/193460697-581d5dbe-0130-430c-af80-f89204a33551.png)\
 After that, repack the PKG, and try it in game. Hopefully it works.
 
 
