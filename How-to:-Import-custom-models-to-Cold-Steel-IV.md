@@ -201,7 +201,8 @@ ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522. To do this, open the two dummy_XXXX
 ![ComparaisonDummies](https://user-images.githubusercontent.com/69110695/193458207-415e4805-ae70-4e8f-b678-75411dbe5a30.png)
 They should be identical in order, in number and in type (value doesn't really matter though.)
 Another way to compare two shader files to see if they are compatible is using the "crc" value that is provided in the shader reference document,
-and in the material list. If both are equal, the files are compatible (as in, no crash should occur). But two completely different shaders could have the same set of parameters, so the same CRC, thus CRC is only an indicator that is at least enough to ensure no crash happens, but it is not a rule.\ 
+and in the material list. If both are equal, the files are compatible (as in, no crash should occur). But two completely different shaders could have the same set of parameters, so the same CRC, thus CRC is only an indicator that is at least enough to ensure no crash happens, but it is not a rule.
+
 The best way to identify which shader to replace is to be extra cautious with the material names and refer to the shader doc.
 
 Anyway, I suggest opening the material list txt and try linking with the shaders described in the reference document. When all the shaders have their equivalent, it is time to update the references in the .dae.phyre.
@@ -209,9 +210,9 @@ Anyway, I suggest opening the material list txt and try linking with the shaders
 So, in order to do that, reopen the .dae.phyre with a hex editor and renavigate to the .fx section shown previously.
 Now it is only a matter of replacing the hashcode with the one of the original cold steel shaders using the notepad file you wrote before.
 For the shadow specifically, here's what you have:
-![image](https://user-images.githubusercontent.com/69110695/193458498-5cf88a17-0df9-413a-a841-d954bd773afe.png)
+![image](https://user-images.githubusercontent.com/69110695/193458498-5cf88a17-0df9-413a-a841-d954bd773afe.png)\
 You will want to replace CE09E5FEED04015F703B4B955C73BCF2 with 7D5B6AA14716CB4C48A6EB8A4185E522 like this:
-![image](https://user-images.githubusercontent.com/69110695/193458544-23815c7c-48f8-497e-bc80-adee426c0633.png)
+![image](https://user-images.githubusercontent.com/69110695/193458544-23815c7c-48f8-497e-bc80-adee426c0633.png)\
 Repeat the operation for all shaders. 
 
 Finally, keep in mind that you CAN'T insert or remove existing byte, only replace them, as the file is filled with pointers. So keep the filesize in mind and make sure it doesn't change.
@@ -231,7 +232,10 @@ in the asset XML and add the rest of the path found in the .dae.phyre.
 
 ![explanationsAssets](https://user-images.githubusercontent.com/69110695/193461290-6440a89a-190e-4312-90e4-ed4f0bdc91bb.png)\
 On the right of the picture, you can see how the path for textures (the first highlighted text) and shaders (the second) might look like. If you put the .fx shader in a shaders folder, the path might be shaders/ed8_chr.fx#1A1C4B17FE2E4C7A145AFD2E2457D2B9 instead of ed8_chr.fx#1A1C4B17FE2E4C7A145AFD2E2457D2B9.
-Just add that path right after data/D3D11/ in the asset xml. Do that for all textures and shaders (the dae should follow the original path which would be "data/D3D11/chr/chr/XXXXXX", which matches with the location of the .inf file in the game folder\ 
+Just add that path right after data/D3D11/ in the asset xml. 
+
+Do that for all textures and shaders (the dae should follow the original path which would be "data/D3D11/chr/chr/XXXXXX", which matches with the location of the .inf file in the game folder
+ 
 ![image](https://user-images.githubusercontent.com/69110695/193460658-987179d3-4485-402f-aa0c-f766a3873d89.png)\
 On the example above, where there is no shaders folder, the path in the XML should look like this:\
 ![image](https://user-images.githubusercontent.com/69110695/193460697-581d5dbe-0130-430c-af80-f89204a33551.png)\
