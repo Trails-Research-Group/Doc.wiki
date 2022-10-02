@@ -1,5 +1,5 @@
 # Introduction
-## Very important note: I was unable to complete this process, which seems kinda ridiculous. Why would I bother writing a guide for something I am unable to do? Because nobody else will, that's it. I sure hope the guide will provide at least some direction about how to make it work (as someone else already made it work once); This guide theoretically works (or at least doesn't say anything incorrect, and the tools used have been tested) but it is very likely that you will encounter issues and have questions and I will unfortunately not be able to provide answers as I didn't successfully complete the process myself.
+## Very important note: This guide is pretty much a mess right now. I believe the best way to teach how to port stuff to CSIV would be a video guide, but as of now there is no plan to do that until we can "robustify" the process (meaning that for the moment some areas are still not clear and need more investigation. If you uncover something of importance please report it to me so I can complete the guide). 
 Anyway.\
 This page is here to guide you in the process of adding custom models to Cold Steel IV. It is currently one of the most complex operations in modding as it involves several steps, and is still at a somewhat early stage.
 The guide will hopefully lead you to insert Van Arkride from Kuro no Kiseki to CSIV. 
@@ -111,8 +111,10 @@ And then below, select the provided ed8_chr.fx.
 
 Here is the hard part. Once the fx is selected, a few sections appears.\
 ![image](https://user-images.githubusercontent.com/69110695/186258285-04cb4f15-d1ec-4be5-9c02-5dcb6f8806ab.png)\
-Note that the name of the material changed to a generic collada shader one. In order to keep track of all materials, I recommend renaming the material back to its original name:\
-![image](https://user-images.githubusercontent.com/69110695/192743266-bb418a49-009c-4eb2-9efb-2cc38020b52c.png)
+Note that the name of the material changed to a generic collada shader one. In order to keep track of all materials, I recommend renaming the material.
+Back to the reference doc, you have the name of the materials highligthted here:\
+![image](https://user-images.githubusercontent.com/69110695/193454381-7bee0ea9-19c4-4a98-96e5-e8dbea3ce62c.png)
+So I recommend giving them the name from the reference doc, so that you will know which shader from the original game you have been using for this material.
 
 # The manual process of setting parameters
 The following process is time consuming but allows you more control over the switches. I don't recommend using it but recommend reading it to understand a bit more how shaders work.\
@@ -159,6 +161,8 @@ When the file has finished exporting, you can open the .dae with notepad and che
 And the same should go for the .fx file:\
 ![image](https://user-images.githubusercontent.com/69110695/186469265-15429cb1-7cf5-4b68-a9b5-3c46a9e31db9.png)
 
+Note that if your character appears green, it doesn't necessarily mean that something went wrong. The rendering in Maya is irrelevant after you start applying the ed8_shader as no code (or barely) is present in our ed8_chr.fx, only switches and parameters. The rendering in game will be performed by the code in the original Cold Steel IV shaders that will replace our ed8_chr ones.
+
 # Conversion to phyre format
 Now we will use the CSIVAssetImportTool to produce the .dae.phyre and dds.phyre to later be packaged into a pkg. So if you respected my advice back at the beginning, Van's dae and all of his textures should be next to CSIVAssetImportTool.exe.
 Remember that we have a shaders folder in it.
@@ -173,29 +177,43 @@ It will create a D3D11 folder containing the textures as .dds.phyre and the mode
 multiple shaders (the ones on the picture might not reflect yours).\
 ![image](https://user-images.githubusercontent.com/69110695/186470773-f36a90e4-45c1-4337-ab1c-61384080f6b2.png)
 # Updating shader paths
-In the following section, you will see "dummy_..." .fx files; if you followed the guide and replaced the shaders for each material, you don't have those. So don't pay attention to those especially, you just need to know how to update the shader paths in the dae.phyre.
 
-Right now, the content is almost ready to be packaged, except that we now need to replace the shaders with actual ones from Cold Steel IV. Normally you should have saved somewhere the original shadow .fx.phyre file, as well as the others .fx.phyre from CSIV that you will use for the materials. 
-We now need to update all references to the shaders inside the .dae.phyre with the references to the original shaders we will be using, and this can only be done in a hex editor.
+This part is actually the hardest part to understand. As explained before, the shader ed8_chr.fx that we used in maya is devoid of code, and we only used it to insert the values of the shader parameters (colors, texture sampler, ...) into the dae. Upon compiling into .dae.phyre, the tool allocated enough memory for all the shader parameters and wrote it into the dae. What we are going to do now is to replace each of the shader written in the dae with the corresponding shader of the original game, which contains the shader code we want to execute.
 
-So open van.dae.phyre in a hex editor, and look for ".fx". You will find a section in the file where all the shaders reference are stored.\
-![image](https://user-images.githubusercontent.com/69110695/186471579-6aacefc8-8a42-4c43-a8db-6d91e65deab3.png)
+To do this, we need to ensure that ALL the shaders in the dae that are replaced have the SAME exact number of parameters, with the same type, and written in the same order, than the original Cold Steel IV shaders. Otherwise, the game will certainly crash.
 
-Every shader is separate from the other by a 00 byte. We absolutely need to make sure the file size doesn't change, so all the bytes you will remove needs to be replaced with 0 at the end of the path of each shader to ensure that. Example here with the first path:\
-![image](https://user-images.githubusercontent.com/69110695/186472417-18386ef8-a956-4965-b345-2cad437cb4b0.png)\
-We removed "dummy_" and the whole hash code at the end of the path, added zeros at the end of the path to ensure the file size remains unchanged.
+To be more concrete I will show an example of what you could have obtained for the .dae.phyre at this stage. First open your .dae.phyre with a hex editor and look for the text ".fx".\
+![image](https://user-images.githubusercontent.com/69110695/193453279-3e726689-1500-4e61-adb1-2004fcce6f9a.png)\
+This shows you the section where all the references to the shaders are written. Right now the shaders that are written here are our ed8_chr.fx shader variants that don't contain any code! That's why we need to replace them with the shaders from the original game.
 
-This annoying process is necessary as the phyre file has a lot of pointers and we don't want to make them address the wrong thing.
+To know which name to give to each shader, you can run the PhyreDummyCreator with your new .dae.phyre.
+It will once again generate a material list which is shown here:\
+![image](https://user-images.githubusercontent.com/69110695/193457796-89ba4c84-9b9f-4968-af8b-8922a7f7f826.png)\
+Then, using the provided Chr.Shaders.txt doc and the material name that is listed on the left in materials_list.txt,\
+![image](https://user-images.githubusercontent.com/69110695/193457832-a0d2f43f-064c-46f7-baf2-6d1a44d7e80e.png)\
+You can find the new name to use for a given shader in materials_list. For example the collada "chr_shadow" material, which uses ed8_chr.fx#CE09E5FEED04015F703B4B955C73BCF2, will use the same shader than "kage01" (as explained in the shader ref document) material, which is ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522. 
 
-If you went through the process of creating a shader for all materials, it can be a bit difficult to link them to their original shaders as the hash code changed. The only way we currently have is to open van.dae.phyre with the PhyreDummyShaderCreator.\ 
-It will generate a list of fx files with their parameters, that you can link to the original fx files you copied in the first place by looking at the content of the .fx files. If the parameters are the same in the same order, then both files are compatible, and you can replace the new path with the name of the original shader.\
-For example, for the shadow shader, here is what we obtain by opening van.dae.phyre with the PhyreDummyShaderCreator:\
-![image](https://user-images.githubusercontent.com/69110695/186474133-174eaece-fb59-4649-b0d9-1fffe17cebf6.png)\
-By comparing the original shader #7D5 used for the shadow with the new shader used for the shadow, we can see that both fx file have the same content:\
-![image](https://user-images.githubusercontent.com/69110695/186474907-6f72be65-e214-4008-bc34-997ab3256f3e.png)\
-meaning that they are compatible. Thus we will replace the name of the new shadow shader #F60 with the name of the old shadow shader #7D5:\
-![image](https://user-images.githubusercontent.com/69110695/186480547-97fee8a3-c9a1-486c-be6d-c75620a23136.png)
-As it is a tedious process, you can also use the materials_list.txt generated on van.dae.phyre to link the new fx file with the old fx file from the original CS IV model.
+Which means that in your .dae.phyre, you will need to replace all the references of ed8_chr.fx#CE09E5FEED04015F703B4B955C73BCF2 with ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522.
+
+As a safety precaution, you could also check if all the parameters check out between ed8_chr.fx#CE09E5FEED04015F703B4B955C73BCF2 and 
+ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522. To do this, open the two dummy_XXXX.fx files and compare their content:
+![ComparaisonDummies](https://user-images.githubusercontent.com/69110695/193458207-415e4805-ae70-4e8f-b678-75411dbe5a30.png)
+They should be identical in order, in number and in type (value doesn't really matter though.)
+Another way to compare two shader files to see if they are compatible is using the "crc" value that is provided in the shader reference document,
+and in the material list. If both are equal, the files are compatible (as in, no crash should occur). But two completely different shaders could have the same set of parameters, so CRC is only an indicator, not a rule. The best way to identify which shader to replace is to be extra cautious with the material names.
+
+Anyway, I suggest opening the material list txt and try linking with the shaders described in the reference document. When all the shaders have their equivalent, it is time to update the references in the .dae.phyre.
+
+So, in order to do that, reopen the .dae.phyre with a hex editor and renavigate to the .fx section shown previously.
+Now it is only a matter of replacing the hashcode with the one of the original cold steel shaders using the notepad file you wrote before.
+For the shadow specifically, here's what you have:
+![image](https://user-images.githubusercontent.com/69110695/193458498-5cf88a17-0df9-413a-a841-d954bd773afe.png)
+You will want to replace CE09E5FEED04015F703B4B955C73BCF2 with 7D5B6AA14716CB4C48A6EB8A4185E522 like this:
+![image](https://user-images.githubusercontent.com/69110695/193458544-23815c7c-48f8-497e-bc80-adee426c0633.png)
+Repeat the operation for all shaders. 
+
+Finally, keep in mind that you CAN'T insert or remove existing byte, only replace them, as the file is filled with pointers. So keep the filesize in mind and make sure it doesn't change.
+
 # Preparing the PKG
 
 Now that all files are prepared, we need to pack them into a pkg. This involves creating a new folder called C_CHR000 (we will replace Rean), and writing a new asset_D3D11.xml.
