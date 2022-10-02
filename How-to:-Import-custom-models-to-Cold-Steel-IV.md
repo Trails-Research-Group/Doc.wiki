@@ -191,7 +191,8 @@ It will once again generate a material list which is shown here:\
 ![image](https://user-images.githubusercontent.com/69110695/193457796-89ba4c84-9b9f-4968-af8b-8922a7f7f826.png)\
 Then, using the provided Chr.Shaders.txt doc and the material name that is listed on the left in materials_list.txt,\
 ![image](https://user-images.githubusercontent.com/69110695/193457832-a0d2f43f-064c-46f7-baf2-6d1a44d7e80e.png)\
-You can find the new name to use for a given shader in materials_list. For example the collada "chr_shadow" material, which uses ed8_chr.fx#CE09E5FEED04015F703B4B955C73BCF2, will use the same shader than "kage01" (as explained in the shader ref document) material, which is ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522. 
+(highlighted is the material name!)\
+You can find the new name to use for a given shader in materials_list.txt. For example the collada "chr_shadow" material, which uses ed8_chr.fx#CE09E5FEED04015F703B4B955C73BCF2, will use the same shader than "kage01" (as explained in the shader ref document) material, which is ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522. 
 
 Which means that in your .dae.phyre, you will need to replace all the references of ed8_chr.fx#CE09E5FEED04015F703B4B955C73BCF2 with ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522.
 
@@ -200,7 +201,8 @@ ed8_chr.fx#7D5B6AA14716CB4C48A6EB8A4185E522. To do this, open the two dummy_XXXX
 ![ComparaisonDummies](https://user-images.githubusercontent.com/69110695/193458207-415e4805-ae70-4e8f-b678-75411dbe5a30.png)
 They should be identical in order, in number and in type (value doesn't really matter though.)
 Another way to compare two shader files to see if they are compatible is using the "crc" value that is provided in the shader reference document,
-and in the material list. If both are equal, the files are compatible (as in, no crash should occur). But two completely different shaders could have the same set of parameters, so CRC is only an indicator, not a rule. The best way to identify which shader to replace is to be extra cautious with the material names.
+and in the material list. If both are equal, the files are compatible (as in, no crash should occur). But two completely different shaders could have the same set of parameters, so the same CRC, thus CRC is only an indicator that is at least enough to ensure no crash happens, but it is not a rule.\ 
+The best way to identify which shader to replace is to be extra cautious with the material names and refer to the shader doc.
 
 Anyway, I suggest opening the material list txt and try linking with the shaders described in the reference document. When all the shaders have their equivalent, it is time to update the references in the .dae.phyre.
 
@@ -216,14 +218,23 @@ Finally, keep in mind that you CAN'T insert or remove existing byte, only replac
 
 # Preparing the PKG
 
-Now that all files are prepared, we need to pack them into a pkg. This involves creating a new folder called C_CHR000 (we will replace Rean), and writing a new asset_D3D11.xml.
-So first, create the folder, and put all the dae.phyre and dds.phyre, as well as a asset_D3D11.xml extracted from a random character PKG from CS4 (doesn't matter who).\
+Now that all files are prepared, we need to pack them into a pkg. This involves creating a new folder called C_CHR000 (to replace Rean), and writing a new asset_D3D11.xml.
+So first, create the folder, and put all the dae.phyre and dds.phyre, as well as an asset_D3D11.xml extracted from a random character PKG from CS4 (doesn't matter who).\
 ![image](https://user-images.githubusercontent.com/69110695/186475658-75354a43-1849-436c-a69d-be0c3a8c92e0.png)\
 You also need to get the original shaders, the one for the shadow (which will be in the pkg you first unpacked, and is named #7D5) and all the others (that you can find in various other pkgs).
-The final content of the folder should look like this (more shaders are expected though):\
+The final content of the folder should look like this (more shaders are expected though, pics are a bit outdated, but you will get the general idea):\
 ![image](https://user-images.githubusercontent.com/69110695/186476189-b14401d3-e9b4-417f-bbce-a6a3d5989db7.png)
 
-Finally, we need to change the xml file so that it matches our new pkg content, then repack the PKG, and try it in game. Hopefully it works.
+The important part is the asset_D3D11.xml. Depending on what was your environment (folders) when compiling to dae.phyre, you need to set the correct paths in the xml.
+In the .dae.phyre, all the texture and shader paths are relative to data/D3D11/, that means you need to keep this part of the path
+in the asset XML and add the rest of the path found in the .dae.phyre.\
+![image](https://user-images.githubusercontent.com/69110695/193460474-d62ae413-bf5a-472f-b431-9d3c7f59f163.png)\
+On the right of the picture, you can see how the path for textures (the first highlighted text) and shaders (the second) might look like. If you put the .fx shader in a shaders folder, the path might be shaders/ed8_chr.fx#1A1C4B17FE2E4C7A145AFD2E2457D2B9 instead of ed8_chr.fx#1A1C4B17FE2E4C7A145AFD2E2457D2B9.
+Just add that path right after data/D3D11/ in the asset xml. Do that for all textures and shaders (the dae should follow the original path which would be "data/D3D11/chr/chr/XXXXXX", which matches with the location of the .inf file in the game folder 
+![image](https://user-images.githubusercontent.com/69110695/193460658-987179d3-4485-402f-aa0c-f766a3873d89.png)
+On the example above, where there is no shaders folder, the path in the XML should look like this:
+![image](https://user-images.githubusercontent.com/69110695/193460697-581d5dbe-0130-430c-af80-f89204a33551.png)
+After that, repack the PKG, and try it in game. Hopefully it works.
 
 
 
