@@ -141,7 +141,7 @@ OK, that's one material done, now do all the others!...Except we will now use pr
 # The manual, but easier way to use shaders
 We will now redo the shadow shader. Start by selecting the collada fx shader like in the previous step. However, when selecting the switches, you now only have to select one switch, which is "ed8_chr.fx#7D5B6A":\
 ![image](https://user-images.githubusercontent.com/69110695/192744046-014035a2-c508-4051-8c71-59758166da06.png)\
-This will automatically apply generic values for the shadow shaders and add the correct parameters. You can tune them later if you realize values don't work well in game, but usually they do work.
+This will automatically apply generic values for the shadow shaders and add the correct parameters. You can tune them later if you realize values don't work well in game, but usually they do work.\
 ![image](https://user-images.githubusercontent.com/69110695/192744166-ae24eb09-03f7-44fb-a34b-e4f1ca32367f.png)\
 However, you still have to retrieve the original texture for the shadow like in the previous step, assigning the texture to the DiffuseMapSampler parameter.\
 Once this material is done, you will need to repeat the same process for each material of the model. We provide a reference document called Chr Shaders that contains the names of the usual shaders used for the characters, with Skin and Unskinned versions. This will help you select the correct switch to apply for each material (Select the Skinned one when available in the switch materials panel).
@@ -232,6 +232,9 @@ in the asset XML and add the rest of the path found in the .dae.phyre.
 
 ![explanationsAssets](https://user-images.githubusercontent.com/69110695/193461290-6440a89a-190e-4312-90e4-ed4f0bdc91bb.png)\
 On the right of the picture, you can see how the path for textures (the first highlighted text) and shaders (the second) might look like. If you put the .fx shader in a shaders folder, the path might be shaders/ed8_chr.fx#1A1C4B17FE2E4C7A145AFD2E2457D2B9 instead of ed8_chr.fx#1A1C4B17FE2E4C7A145AFD2E2457D2B9.
+It is actually MANDATORY to have the shaders in a "shaders" folder at the compilation, since the already compiled cold steel shaders reference themselves inside a shader folder 
+![image](https://user-images.githubusercontent.com/69110695/193462298-76886fd2-697e-427d-aa40-8c0ff25c10bc.png)
+
 Just add that path right after data/D3D11/ in the asset xml. 
 
 Do that for all textures and shaders (the dae should follow the original path which would be "data/D3D11/chr/chr/XXXXXX", which matches with the location of the .inf file in the game folder
