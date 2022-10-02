@@ -227,13 +227,14 @@ The final content of the folder should look like this (more shaders are expected
 
 The important part is the asset_D3D11.xml. Depending on what was your environment (folders) when compiling to dae.phyre, you need to set the correct paths in the xml.
 In the .dae.phyre, all the texture and shader paths are relative to data/D3D11/, that means you need to keep this part of the path
-in the asset XML and add the rest of the path found in the .dae.phyre.\
-![image](https://user-images.githubusercontent.com/69110695/193460474-d62ae413-bf5a-472f-b431-9d3c7f59f163.png)\
+in the asset XML and add the rest of the path found in the .dae.phyre.
+
+![explanationsAssets](https://user-images.githubusercontent.com/69110695/193461290-6440a89a-190e-4312-90e4-ed4f0bdc91bb.png)\
 On the right of the picture, you can see how the path for textures (the first highlighted text) and shaders (the second) might look like. If you put the .fx shader in a shaders folder, the path might be shaders/ed8_chr.fx#1A1C4B17FE2E4C7A145AFD2E2457D2B9 instead of ed8_chr.fx#1A1C4B17FE2E4C7A145AFD2E2457D2B9.
-Just add that path right after data/D3D11/ in the asset xml. Do that for all textures and shaders (the dae should follow the original path which would be "data/D3D11/chr/chr/XXXXXX", which matches with the location of the .inf file in the game folder 
-![image](https://user-images.githubusercontent.com/69110695/193460658-987179d3-4485-402f-aa0c-f766a3873d89.png)
-On the example above, where there is no shaders folder, the path in the XML should look like this:
-![image](https://user-images.githubusercontent.com/69110695/193460697-581d5dbe-0130-430c-af80-f89204a33551.png)
+Just add that path right after data/D3D11/ in the asset xml. Do that for all textures and shaders (the dae should follow the original path which would be "data/D3D11/chr/chr/XXXXXX", which matches with the location of the .inf file in the game folder\ 
+![image](https://user-images.githubusercontent.com/69110695/193460658-987179d3-4485-402f-aa0c-f766a3873d89.png)\
+On the example above, where there is no shaders folder, the path in the XML should look like this:\
+![image](https://user-images.githubusercontent.com/69110695/193460697-581d5dbe-0130-430c-af80-f89204a33551.png)\
 After that, repack the PKG, and try it in game. Hopefully it works.
 
 
