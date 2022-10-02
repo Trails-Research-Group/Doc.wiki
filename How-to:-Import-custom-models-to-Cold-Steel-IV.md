@@ -176,6 +176,16 @@ Now, just drag and drop van.dae onto Process.bat.
 It will create a D3D11 folder containing the textures as .dds.phyre and the model as .dae.phyre. It also contains a folder called shaders with 
 multiple shaders (the ones on the picture might not reflect yours).\
 ![image](https://user-images.githubusercontent.com/69110695/186470773-f36a90e4-45c1-4337-ab1c-61384080f6b2.png)
+
+## I end up with more shaders that before after compilation into phyre, what is happening?
+The tool will sometimes generate two different types of shaders (with the same set of parameters), the regular one and the "-Skinned" one.
+When opening the resulting .dae.phyre with the DummyShaderCreator, the materials_list.txt shows this:\
+![image](https://user-images.githubusercontent.com/69110695/193466641-090844ee-0b8e-44b8-a596-2281067a5c19.png)\
+In that case where you need to select an original Cold Steel IV shader for the skinned one and the unskinned one, please use the reference document:\
+![image](https://user-images.githubusercontent.com/69110695/193466694-8c4d7535-eff3-45bf-bc6e-8d6dd67036be.png)\
+It gives the skinned and unskinned versions of the shaders from Cold Steel IV that you will need to replace later.\ 
+Also note that it is possible to use only the skinned version for both shaders, as they have the same set of parameters (the crc is the same).
+
 # Updating shader paths
 
 This part is actually the hardest part to understand. As explained before, the shader ed8_chr.fx that we used in maya is devoid of code, and we only used it to insert the values of the shader parameters (colors, texture sampler, ...) into the dae. Upon compiling into .dae.phyre, the tool allocated enough memory for all the shader parameters and wrote it into the dae. What we are going to do now is to replace each of the shader written in the dae with the corresponding shader of the original game, which contains the shader code we want to execute.
