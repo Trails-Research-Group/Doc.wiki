@@ -183,7 +183,8 @@ When opening the resulting .dae.phyre with the DummyShaderCreator, the materials
 ![image](https://user-images.githubusercontent.com/69110695/193466641-090844ee-0b8e-44b8-a596-2281067a5c19.png)\
 In that case where you need to select an original Cold Steel IV shader for the skinned one and the unskinned one, please use the reference document:\
 ![image](https://user-images.githubusercontent.com/69110695/193466694-8c4d7535-eff3-45bf-bc6e-8d6dd67036be.png)\
-It gives the skinned and unskinned versions of the shaders from Cold Steel IV that you will need to replace later.\ 
+It gives the skinned and unskinned versions of the shaders from Cold Steel IV that you will need to replace later.
+ 
 Also note that it is possible to use only the skinned version for both shaders, as they have the same set of parameters (the crc is the same).
 
 # Updating shader paths
