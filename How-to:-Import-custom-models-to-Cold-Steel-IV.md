@@ -1,7 +1,10 @@
+# A few words before starting
+This is not really a _guide_ per se, but more general directions as well as instructions on how to use the tools (that we provide). This process was only achieved by one person so far (and the author of this "guide" is not them). Therefore, it is possible that you will waste time and be frustrated. I ask that you don't harass/insult me or anyone else, as we are basically handing you months of research and hard work. If you're expecting precise instructions that you just have to follow to get it working, then don't bother reading it, as you will need to use your brain to understand how things work above everything else.
+
+TL;DR: you need a functional brain to proceed
 # Introduction
-## Very important note: This guide is pretty much a mess right now. I believe the best way to teach how to port stuff to CSIV would be a video guide, but as of now there is no plan to do that until we can "robustify" the process (meaning that for the moment some areas are still not clear and need more investigation. If you uncover something of importance please report it to me so I can complete the guide). 
-Anyway.\
-This page is here to guide you in the process of adding custom models to Cold Steel IV. It is currently one of the most complex operations in modding as it involves several steps, and is still at a somewhat early stage.
+This page is here to help you in the process of adding custom models to Cold Steel IV. It is currently one of the most complex operations in modding as it involves several steps, and is still at a somewhat early stage.
+
 The guide will hopefully lead you to insert Van Arkride from Kuro no Kiseki to CSIV. 
 
 The current process includes the following steps in chronological order:
@@ -12,7 +15,7 @@ The current process includes the following steps in chronological order:
 - Importing Van in CSIV using CSIVAssetImportTool to obtain a .dae.phyre file
 - Updating the shader names in it
 
-The goal will be having Van T-posing in game.
+The goal will be having Van in game.
 However we will stop here due to the complexity of the process. Normally you would need to add the animations using scripting (I recommend using Ouroboros' ED84 decompiler to edit and decompile a character file copied from an existing character. You would also need to add new entries to TBLs for a new character, etc.)
 
 Also note that due to multiple crashes with Maya and me unable to complete it, I can't provide more explanations that what is on this guide. You are free to contribute if you make any new finding or have anything new to bring to this process though, but I won't be able to help you further than this guide since I don't have all the answers myself nor am I sufficiently familiar with the process to help, in fact.
@@ -117,7 +120,7 @@ Back to the reference doc, you have the name of the materials highligthted here:
 So I recommend giving them the name from the reference doc, so that you will know which shader from the original game you have been using for this material.
 
 # The manual process of setting parameters
-The following process is time consuming but allows you more control over the switches. I don't recommend using it but recommend reading it to understand a bit more how shaders work.\
+The following process is time consuming but allows you more control over the switches. **I don't recommend using it** but recommend reading it to understand a bit more how shaders work.\
 You will first open the Material Switches one, and proceed to select every switches (every parameter name, if you want) that is present
 in the dummy shader file we created for the shadow previously (and opened in notepad).
 When you reach the "sampler" part after BloomIntensity, instead of activating all Samplers, just tick the "Activate Samplers" box, which will take care of all of them. Finally, the last one you want to tick is the Texture2D (the last line of the dummy fx file), DiffuseMapSampler.\
