@@ -14,6 +14,7 @@ The following formats are used:
 | Game version | Folder (relative to install path) | Format | sample rate | loop metadata |
 | ------------ | --------------------------------- | ------ | ----------- | ------------- |
 | Sky trilogy (XSeed PC version) | `BGM` | OGG Vorbis (192kbps stereo) | 44.1kHz | `LOOPLENGTH=samples` & `LOOPSTART=sample` as OGG comments (can be changed e.g. with [vorbiscomment](https://wiki.xiph.org/Vorbis-tools) or [audacity](https://www.audacityteam.org/)) |
+| Trails from Zero (NISA PC version) | `data_pc\bgm` | OGG Opus (192kbps stereo) | 48kHz | externally in `data\text\t_bgm._dt` (requires a hex editor)
 | Trails of Cold Steel & ToCS II (XSeed PC version) | `data\bgm\wav` | WAV (16 bit stereo) | 48kHz | ? |
 | Trails of Cold Steel III (NISA PC version) | `data\bgm\opus` | OGG Opus (stereo) | 48kHz | `loops=start_sample-end_sample` as OGG comment (can be changed e.g. with [opustools](https://opus-codec.org/downloads/)) |
 
@@ -89,7 +90,7 @@ If it does sound right, undo these changes and continue below.
 
 Now we need to add the loop metadata.
 In this case, we can do it directly in audacity:
-Select `Edit > Metada` from the menu and add tags `LOOPSTART` with value `248920` and `LOOPLENGTH` with value `5483105`.
+Select `Edit > Metadata` from the menu and add tags `LOOPSTART` with value `248920` and `LOOPLENGTH` with value `5483105`.
 
 ![screenshot of the audacity metadata editor where the two comments LOOPSTART and LOOPLENGTH are highlighted](img/bgm/howto-audacity-metadata.png)
 
@@ -101,6 +102,18 @@ Rename the file to `ED6560.ogg`.
 
 Now, make a backup and/or be ready to reinstall Sky the 3rd and copy the file in the BGM folder.
 Start a new playthrough or load into the Lusitania and "The First Waltz" should playing and loop correctly.
+
+## BGM Packs
+
+In the Sky trilogy, there is an unannounced feature that allows having several different soundtracks and switching between them via ingame settings.
+
+To enable this, instead of overwriting files in the `BGM` folder, create a new folder `BGM1` next to it (not inside!), and put your custom tracks inside this folder instead.
+If not all tracks are replaced, the remainder will be taken from the original `BGM` folder.
+
+If you then check the ingame settings, you should find that the *Background Music* setting no longer says "On", but "Original", and toggling it switches to "Unnamed Pack 1".
+The name displayed in the menu can be customized by creating a file `BGM1/packname.txt` (max approx. 15 English letters or 7 Japanese letters, must be saved as Shift-JIS in the latter case).
+
+This is not limited to `BGM1` only: you can also create `BGM2`, `BGM3`, et cetera, but the numbers have to be consecutive or they will not be found. The max number is unknown.
 
 # Useful programs & commands
 
