@@ -15,7 +15,8 @@ Make sure you have [Blender](https://www.blender.org/download/) installed on you
 * [Materials json files](#)  
 * [Import](#)  
 
-
+# Setting up the model (not game specific)
+The first thing you need is a model of the character open in Blender, at the very least in bind pose (Usually the T-pose), with or without animations. The demo files we provide for this guide contain a FBX with only the mesh, rigged and in bind pose, as well as a few FBX each containing a different animation that we want to import.
 
 
 
