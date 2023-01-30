@@ -3,7 +3,18 @@
 
 The present guide will use the [Kuro Tools MDL Importer](https://github.com/nnguyen259/KuroTools). It will describe the essential steps and provide details on certain parts in order for you to inject a model into Kuro no Kiseki (CLE version) while being able to more or less understand what you are doing.
 
-Make sure you have [Blender](https://www.blender.org/download/) installed on your computer as it is the only modeling software that was validated for this injection process. This guide also assumes you have a FBX file in your possession, preferably with custom animations.
+Make sure you have [Blender](https://www.blender.org/download/) installed on your computer as it is the only modeling software that was validated for this injection process. This guide also assumes you have a FBX file in your possession, preferably with custom animations. For this guide we will use a FBX file and his corresponding animations that we provide here[Link will be once it's ready].
+
+##### Steps
+* [Setting up the model (not game specific)](#)  
+* [Setting up the model 2 (game specific)](#)   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Textures](#)    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Armature](#)   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Animations](#)   
+* [Export to FBX](#)    
+* [Materials json file](#)  
+* [Import](#)  
+
 
 
 
