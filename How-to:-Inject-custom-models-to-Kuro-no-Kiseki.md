@@ -12,7 +12,7 @@ Make sure you have [Blender](https://www.blender.org/download/) installed on you
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Armature](#)   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Animations](#)   
 * [Export to FBX](#)    
-* [Materials json file](#)  
+* [Materials json files](#)  
 * [Import](#)  
 
 
