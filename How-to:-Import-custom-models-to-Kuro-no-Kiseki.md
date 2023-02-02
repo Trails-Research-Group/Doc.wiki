@@ -6,15 +6,15 @@ The present guide will use the [Kuro Tools MDL Importer](https://github.com/nngu
 Make sure you have [Blender](https://www.blender.org/download/) - preferably the latest version because some problems were found using versions < 3.4 - installed on your computer as it is the only modeling software that was validated for this injection process. This guide also assumes you have a FBX file in your possession, preferably with custom animations. For this guide, we will use a blend file containing F!Alear's model from Fire Emblem Engage, and her corresponding animations that we provide [here](https://github.com/Trails-Research-Group/Doc/releases/download/v0.0/Guide.Kuro.Model.Injection.zip).
 
 ##### Steps
-* [Setting up the model](#)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Setting the right size](#)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Textures](#)    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Animations](#)    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Merge by distance](#)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Creating the shadow](#)    
-* [Export to FBX](#)    
-* [Materials json files](#)  
-* [Import](#)  
+* [Setting up the model](#setting-up-the-model)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Setting the right size](#setting-the-right-size)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Textures](#textures)    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Animations](#animations)    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Merge by distance](#merge-by-distance)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Creating the shadow](#creating-the-shadow)    
+* [Export to FBX](#export-to-fbx)    
+* [Materials json files](#materials-json-file)  
+* [Import the model](#import-the-model)  
 
 # Setting up the model
 The first thing you need is a model of the character open in Blender, at the very least in T-pose, with or without animations. The demo files we provide for this guide contain a .blend with the mesh, rigged and in bind pose, and some animations (wait, attack, run) already embedded in the file. 
