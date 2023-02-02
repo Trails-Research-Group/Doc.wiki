@@ -28,11 +28,20 @@ If you can't see the imported mesh, it likely means your model was scaled to (1.
 To fix this, you will need to apply the (0.01, 0.01, 0.01) scale to Alear's top rig node (which corresponds to "uAcc_spine2_Hair051 (merge)" in our case). It is basically the node just above the "Pose" and "Mesh" in the scene.  
 ![image](https://user-images.githubusercontent.com/69110695/216252926-5229ddcb-6928-49f1-a222-48682a5886c8.png)  
 When this is done, both size should match:  
-![image](https://user-images.githubusercontent.com/69110695/216253053-f7c2f09f-5696-4f18-8a67-1a9f585a8e5e.png)
-Now you can get rid of the dummy van's model and focus on Alear entirely.
-## Textures
-## Animations
-## Merge by distance
+![image](https://user-images.githubusercontent.com/69110695/216253053-f7c2f09f-5696-4f18-8a67-1a9f585a8e5e.png)  
+Now you can get rid of the dummy van's model and focus on Alear entirely.  
+## Textures  
+## Animations  
+Animations are a bit tricky because even if it plays right in Blender, the mesh could very well be distorted in game. One of the main concerns is the "bind pose", which corresponds to the "origin" pose from which all the keyframes of the animation (rotation, translation, scale) are offsets. It directly depends on the transform (the set of position, rotation, scale) of the nodes composing the model, which are not set in stone.  
+![image](https://user-images.githubusercontent.com/69110695/216254445-da8fb816-b1f7-4e55-b745-77d6f30f54da.png)  
+A transform.  
+
+Blender stores the animation data as "Actions", that you can edit using the "Action Editor" in the "Animations" panel.  
+![image](https://user-images.githubusercontent.com/69110695/216254732-e4a8fc65-ff4b-403b-9cb4-f428685a3716.png)  
+Actions.
+
+At the FBX export step, the  exported transforms are taken from the initial pose in which your character is at the beginning of the first blender action (which I believe is defined by alphabetical order based on the action's names).
+## Merge by distance  
 
 
 
