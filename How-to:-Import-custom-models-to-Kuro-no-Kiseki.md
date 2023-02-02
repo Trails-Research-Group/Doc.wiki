@@ -49,22 +49,19 @@ If you keep those irrelevant actions it will bloat the output file by a lot when
 
 ### "Setting the bind pose" when exporting
 This step is not mandatory if ALL of the animations you are going to use are inside your blend or fbx file. If you plan to use the original game animation mdl such as chr0000_mot_wait.mdl, you will need to do this step.
-### Explanations
+#### Explanations
 Animations are a bit tricky because even if they play correctly in Blender, the mesh could very well be distorted in game. One of the main concerns is the "bind pose", which corresponds to the "origin" pose from which all the keyframes of the animation (rotation, translation, scale) are offsets. It directly depends on the transform (the set of position, rotation, scale) of the nodes composing the model, which are not set in stone.  
 ![image](https://user-images.githubusercontent.com/69110695/216254445-da8fb816-b1f7-4e55-b745-77d6f30f54da.png)  
 _A transform._  
 
 At the FBX export step, the exported transforms are taken from the initial pose in which your character is at the first frame of the first blender action (which I believe is defined by alphabetical order based on the action's names).  
 This is not a problem if you add all your animations in the same fbx file, and works with a single fbx, since all the keyframes (Pos, Rot, Scl) will be computed with the same origin pose (the first frame of the first blender action).  
-
-**That means if you only work in the same .blend or .fbx, and don't use the base game animations, you can skip this part.**  
-
 However if you decide to import other animations in separate fbx files (because putting all your animations in the .blend file could bloat it), to convert them in .mdl later, the bind pose (or key frames' origin) will be different for each animation file. This is because the run.fbx animation file will have a bind pose based on the first frame of the run animation, while the wait animation file will have the first frame of the wait animation as its bind pose. Both origins are different so the coordinates in the keyframes will not be compatible.  
 
 This is especially important if you plan to give your model the original animations from Kuro 1.  
 The existing ones (ex: chr0000_mot_wait.mdl) in the model folder were compiled by falcom based on a bind pose in "T-pose". In that case, you will have to make sure each separate animation fbx file contains a dummy T pose animation as well to set the first frame and thus bind pose correctly.  
 
-### The actual process of setting a bind pose in Blender
+#### The actual process of setting a bind pose in Blender
 To set up a bind pose, first go to the Animations panel and unlink (unselect, basically) any action that could be active at the moment:
 ![image](https://user-images.githubusercontent.com/69110695/216315808-7028bd1a-db17-4ba3-965a-6e2dae042332.png)  
 Then create a new action that will become our bind pose. You can name it however you want as long as the new action is the first one in the list of animations in the Action Editor (which is sorted using alphabetical order).  
