@@ -16,7 +16,7 @@ Make sure you have [Blender](https://www.blender.org/download/) - preferably the
 * [Import](#)  
 
 # Setting up the model
-The first thing you need is a model of the character open in Blender, at the very least in bind pose (Usually the T-pose), with or without animations. The demo files we provide for this guide contain a .blend with the mesh, rigged and in bind pose, and some animations (wait, attack, run) already embedded in the file. 
+The first thing you need is a model of the character open in Blender, at the very least in T-pose, with or without animations. The demo files we provide for this guide contain a .blend with the mesh, rigged and in bind pose, and some animations (wait, attack, run) already embedded in the file. 
 Preparing the model is out of the scope of this guide except for a few fixes that need to be mentioned, considering they could lead to a crash/no model visible in game.
 ## Setting the right size
 So the first thing to do is setting up the right size for the model. In order to do this, we also provide a .fbx of a character taken from Kuro 1 that you will need to import in your .blend to check that both sizes match. Note that if the character is too big, the camera could clip into it, making it look like the model is not there, where it actually would be.
