@@ -32,7 +32,9 @@ When this is done, both size should match:
 <p align="center"><img src="https://user-images.githubusercontent.com/69110695/216253053-f7c2f09f-5696-4f18-8a67-1a9f585a8e5e.png"/></p>  
 Now you can get rid of the dummy van's model and focus on Alear entirely.  
 ## Textures  
+wip
 ## Animations  
+wip
 ### Removing irrelevant animations
 The first thing to do with animations is to remove the irrelevant ones. Blender stores the animation data as "Actions", that you can edit using the "Action Editor" in the "Animations" panel.      
 <p align="center"><img src="https://user-images.githubusercontent.com/69110695/216254732-e4a8fc65-ff4b-403b-9cb4-f428685a3716.png"/>
