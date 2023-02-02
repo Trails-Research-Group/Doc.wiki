@@ -65,9 +65,9 @@ Switch to Pose Mode:
 ![image](https://user-images.githubusercontent.com/69110695/216316681-b6a9bb9f-eb3d-4411-86cc-1d7649d77b7e.png)  
 Select > All. It will select all the bones of the armature. Then Pose > Clear Transform > All.  
 ![image](https://user-images.githubusercontent.com/69110695/216316889-8c6b1655-9720-4fd2-aaa0-4e58a3cfd78a.png)  
-This should replace the model at bind pose. The only thing left to do is pressing I + "Location, Rotation & Scale", in order to set a  key frame for all channels of the animation. Go back to "Animation" and check that a key was indeed:  
+This should replace the model at bind pose. The only thing left to do is pressing I + "Location, Rotation & Scale", in order to set a  key frame for all channels of the animation. Go back to "Animation" and check that a key was indeed added:  
 ![image](https://user-images.githubusercontent.com/69110695/216317253-d5bf7e93-287d-441e-9d45-33532bdd4976.png)  
-You should now be able to import animations correctly.
+You should now be able to export animations correctly.
 
 
 ## Merge by distance  
