@@ -48,7 +48,7 @@ This is not a problem if you add all your animations in the same fbx file, and w
 However if you decide to import other animations in separate fbx files (because putting all your animations in the .blend file could bloat it), to convert them in .mdl later, the bind pose (or key frames' origin) will be different for each animation file. This is because the run.fbx animation file will have a bind pose based on the first frame of the run animation, while the wait animation file will have the first frame of the wait animation as its bind pose. Both origins are different so the coordinates in the keyframes will not be compatible.  
 
 This is especially important if you plan to give your model the original animations from Kuro 1.  
-The existing ones (ex: chr0000_mot_wait.mdl) in the model folder were compiled by falcom based on a bind pose in "T-pose". In that case, you will have to make sure each separate animation fbx file contain a dummy T pose animation as well to set the first frame and thus bind pose correctly.  
+The existing ones (ex: chr0000_mot_wait.mdl) in the model folder were compiled by falcom based on a bind pose in "T-pose". In that case, you will have to make sure each separate animation fbx file contains a dummy T pose animation as well to set the first frame and thus bind pose correctly.  
 
 
 
