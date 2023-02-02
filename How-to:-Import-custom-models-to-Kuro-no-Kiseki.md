@@ -34,13 +34,25 @@ Now you can get rid of the dummy van's model and focus on Alear entirely.
 ## Animations  
 Animations are a bit tricky because even if it plays right in Blender, the mesh could very well be distorted in game. One of the main concerns is the "bind pose", which corresponds to the "origin" pose from which all the keyframes of the animation (rotation, translation, scale) are offsets. It directly depends on the transform (the set of position, rotation, scale) of the nodes composing the model, which are not set in stone.  
 ![image](https://user-images.githubusercontent.com/69110695/216254445-da8fb816-b1f7-4e55-b745-77d6f30f54da.png)  
-A transform.  
+_A transform._  
 
 Blender stores the animation data as "Actions", that you can edit using the "Action Editor" in the "Animations" panel.  
 ![image](https://user-images.githubusercontent.com/69110695/216254732-e4a8fc65-ff4b-403b-9cb4-f428685a3716.png)  
-Actions.
+_Actions._
 
-At the FBX export step, the  exported transforms are taken from the initial pose in which your character is at the beginning of the first blender action (which I believe is defined by alphabetical order based on the action's names).
+At the FBX export step, the exported transforms are taken from the initial pose in which your character is at the first frame of the first blender action (which I believe is defined by alphabetical order based on the action's names).  
+This is not a problem if you add all your animations in the same fbx file, and works with a single fbx, since all the keyframes (Pos, Rot, Scl) will be computed with the same origin pose (the first frame of the first blender action).  
+
+**That means if you only work in the same .blend or .fbx, and don't use the base game animations, you can skip this part.**  
+
+However if you decide to import other animations in separate fbx files (because putting all your animations in the .blend file could bloat it), to convert them in .mdl later, the bind pose (or key frames' origin) will be different for each animation file. This is because the run.fbx animation file will have a bind pose based on the first frame of the run animation, while the wait animation file will have the first frame of the wait animation as its bind pose. Both origins are different so the coordinates in the keyframes will not be compatible.  
+
+This is especially important if you plan to give your model the original animations from Kuro 1.  
+The existing ones in the model folder were compiled by falcom based on a bind pose in "T-pose". In that case, you will have to make sure each separate animation fbx file contain a dummy T pose animation as well to set the first frame and thus bind pose correctly.  
+
+
+
+
 ## Merge by distance  
 
 
