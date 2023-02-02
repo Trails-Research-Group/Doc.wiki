@@ -31,6 +31,7 @@ To fix this, you will need to apply the (0.01, 0.01, 0.01) scale to Alear's top 
 When this is done, both size should match:  
 <p align="center"><img src="https://user-images.githubusercontent.com/69110695/216253053-f7c2f09f-5696-4f18-8a67-1a9f585a8e5e.png"/></p>  
 Now you can get rid of the dummy van's model and focus on Alear entirely.  
+
 ## Textures  
 wip
 ## Animations  
