@@ -33,15 +33,26 @@ When this is done, both size should match:
 Now you can get rid of the dummy van's model and focus on Alear entirely.  
 ## Textures  
 ## Animations  
+### Removing irrelevant animations
+The first thing to do with animations is to remove the irrelevant ones. Blender stores the animation data as "Actions", that you can edit using the "Action Editor" in the "Animations" panel.  
+![image](https://user-images.githubusercontent.com/69110695/216254732-e4a8fc65-ff4b-403b-9cb4-f428685a3716.png)  
+_Actions._
+
+When importing a fbx file containing an animation, you expect to find a single "action" but will actually find more than one.
+![image](https://user-images.githubusercontent.com/69110695/216420199-83c893b8-a2af-4783-b587-057f00b3c398.png)  
+Us, we only need one: the one which, when selected, plays the animation we are expecting the model to play. Usually it starts with the name of the "Pose" node: The node containing the "Pose" in the scene hierarchy.
+![image](https://user-images.githubusercontent.com/69110695/216420761-4b768b1a-4e1f-4821-b72c-5d5d0ac35970.png)  
+we will need to remove the others. To do this, go to "Blender file" in the outliner:
+![image](https://user-images.githubusercontent.com/69110695/216420975-72df2733-efb5-497a-915a-f89f8165bd79.png)  
+Then develop "Actions" and remove all of them except the one which plays the animation as you want it.
+If you keep those irrelevant actions it will bloat the output file by a lot when exporting, as well as confusing you about which one is the MDL you want to include to your game.
+
+### "Setting the bind pose" when exporting
 This step is not mandatory if ALL of the animations you are going to use are inside your blend or fbx file. If you plan to use the original game animation mdl such as chr0000_mot_wait.mdl, you will need to do this step.
 ### Explanations
 Animations are a bit tricky because even if they play correctly in Blender, the mesh could very well be distorted in game. One of the main concerns is the "bind pose", which corresponds to the "origin" pose from which all the keyframes of the animation (rotation, translation, scale) are offsets. It directly depends on the transform (the set of position, rotation, scale) of the nodes composing the model, which are not set in stone.  
 ![image](https://user-images.githubusercontent.com/69110695/216254445-da8fb816-b1f7-4e55-b745-77d6f30f54da.png)  
 _A transform._  
-
-Blender stores the animation data as "Actions", that you can edit using the "Action Editor" in the "Animations" panel.  
-![image](https://user-images.githubusercontent.com/69110695/216254732-e4a8fc65-ff4b-403b-9cb4-f428685a3716.png)  
-_Actions._
 
 At the FBX export step, the exported transforms are taken from the initial pose in which your character is at the first frame of the first blender action (which I believe is defined by alphabetical order based on the action's names).  
 This is not a problem if you add all your animations in the same fbx file, and works with a single fbx, since all the keyframes (Pos, Rot, Scl) will be computed with the same origin pose (the first frame of the first blender action).  
