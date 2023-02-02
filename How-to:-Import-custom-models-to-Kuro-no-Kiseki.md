@@ -10,7 +10,8 @@ Make sure you have [Blender](https://www.blender.org/download/) - preferably the
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Setting the right size](#)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Textures](#)    
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Animations](#)    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Merge by distance](#)   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Merge by distance](#)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Creating the shadow](#)    
 * [Export to FBX](#)    
 * [Materials json files](#)  
 * [Import](#)  
@@ -72,6 +73,6 @@ You should now be able to export animations correctly.
 
 ## Merge by distance  
 
-
+## Creating the shadow
 
 
