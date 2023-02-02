@@ -32,7 +32,9 @@ When this is done, both size should match:
 Now you can get rid of the dummy van's model and focus on Alear entirely.  
 ## Textures  
 ## Animations  
-Animations are a bit tricky because even if it plays right in Blender, the mesh could very well be distorted in game. One of the main concerns is the "bind pose", which corresponds to the "origin" pose from which all the keyframes of the animation (rotation, translation, scale) are offsets. It directly depends on the transform (the set of position, rotation, scale) of the nodes composing the model, which are not set in stone.  
+This step is not mandatory if ALL of the animations you are going to use are inside your blend or fbx file. If you plan to use the original game animation mdl such as chr0000_mot_wait.mdl, you will need to do this step.
+### Explanations
+Animations are a bit tricky because even if they play correctly in Blender, the mesh could very well be distorted in game. One of the main concerns is the "bind pose", which corresponds to the "origin" pose from which all the keyframes of the animation (rotation, translation, scale) are offsets. It directly depends on the transform (the set of position, rotation, scale) of the nodes composing the model, which are not set in stone.  
 ![image](https://user-images.githubusercontent.com/69110695/216254445-da8fb816-b1f7-4e55-b745-77d6f30f54da.png)  
 _A transform._  
 
@@ -50,7 +52,22 @@ However if you decide to import other animations in separate fbx files (because 
 This is especially important if you plan to give your model the original animations from Kuro 1.  
 The existing ones (ex: chr0000_mot_wait.mdl) in the model folder were compiled by falcom based on a bind pose in "T-pose". In that case, you will have to make sure each separate animation fbx file contains a dummy T pose animation as well to set the first frame and thus bind pose correctly.  
 
-
+### The actual process of setting a bind pose in Blender
+To set up a bind pose, first go to the Animations panel and unlink (unselect, basically) any action that could be active at the moment:
+![image](https://user-images.githubusercontent.com/69110695/216315808-7028bd1a-db17-4ba3-965a-6e2dae042332.png)  
+Then create a new action that will become our bind pose. You can name it however you want as long as the new action is the first one in the list of animations in the Action Editor (which is sorted using alphabetical order).  
+![image](https://user-images.githubusercontent.com/69110695/216316376-7a99114e-8fab-4dd7-b77c-beaa1a37bbb5.png)  
+The new action:  
+![image](https://user-images.githubusercontent.com/69110695/216316455-0cbefa33-c932-4e8d-beb3-cf89a4b2f5cc.png)  
+Now return to the "Layout" panel. You will select the pose of the character in the scene:  
+![image](https://user-images.githubusercontent.com/69110695/216316599-13262fb5-2eaa-424a-9a87-03c375082e62.png)  
+Switch to Pose Mode:  
+![image](https://user-images.githubusercontent.com/69110695/216316681-b6a9bb9f-eb3d-4411-86cc-1d7649d77b7e.png)  
+Select > All. It will select all the bones of the armature. Then Pose > Clear Transform > All.  
+![image](https://user-images.githubusercontent.com/69110695/216316889-8c6b1655-9720-4fd2-aaa0-4e58a3cfd78a.png)  
+This should replace the model at bind pose. The only thing left to do is pressing I + "Location, Rotation & Scale", in order to set a  key frame for all channels of the animation. Go back to "Animation" and check that a key was indeed:  
+![image](https://user-images.githubusercontent.com/69110695/216317253-d5bf7e93-287d-441e-9d45-33532bdd4976.png)  
+You should now be able to import animations correctly.
 
 
 ## Merge by distance  
