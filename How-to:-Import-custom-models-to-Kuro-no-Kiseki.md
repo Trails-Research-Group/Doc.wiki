@@ -33,14 +33,14 @@ When this is done, both size should match:
 Now you can get rid of the dummy van's model and focus on Alear entirely.  
 
 ## Textures  
-Textures in Kuro are split into a few distinct parts. For the sake of organization, it is best to name textures in the same style as Kuro does, where it is given the name of the mdl, as well as a few distinct identifiers. These identifies each have a different meaning and identify what style of texture the file contains, such as:
+Textures in Kuro are split into a few distinct parts. For the sake of organization, it is best to name textures in the same style as Kuro does, where it is given the name of the mdl, as well as a few distinct identifiers. These identifies each have a different meaning and identify what style of texture the file contains, such as:  
 
-00 - Face textures
-01 - Hair textures
-02/woman01/man01 - Skin textures
-03 - Clothing textures
-04 - Decals, logos, or additonal clothing textures
-05/	_eyes - Eye textures
+00 - Face textures  
+01 - Hair textures  
+02/woman01/man01 - Skin textures  
+03 - Clothing textures  
+04 - Decals, logos, or additonal clothing textures  
+05/	_eyes - Eye textures  
 
 Many textures also have another identifier, and these ones tell you what kind of texure map the file is, and are as follows:
 
