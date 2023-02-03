@@ -37,19 +37,19 @@ Textures in Kuro are split into a few distinct parts. For the sake of organizati
 
 00 - Face textures  
 01 - Hair textures  
-02/woman01/man01 - Skin textures  
+02 - /woman01/man01 - Skin textures  
 03 - Clothing textures  
 04 - Decals, logos, or additonal clothing textures  
-05/	_eyes - Eye textures  
+05 - _eyes - Eye textures  
 
 Many textures also have another identifier, and these ones tell you what kind of texure map the file is, and are as follows:
 
-No letter identifier - A regular diffuse map with no special properties.
-_a - A diffuse texture with an alpha/transparency layer, typically hair but are also in a few select clothing maps.
-_n - Normal map texture.
-_q & _p - Mask map texture, used to provide various types of detailing.
-_r_p - Glow/Emissive Maps
-Toon - Cartoon maps which control angling and levels of light, includes maps like toon_cloth or toon_hair. 
+No letter identifier - A regular diffuse map with no special properties.  
+_a - A diffuse texture with an alpha/transparency layer, typically hair but are also in a few select clothing maps.  
+_n - Normal map texture.  
+_q & _p - Mask map texture, used to provide various types of detailing.  
+_r_p - Glow/Emissive Maps  
+Toon - Cartoon maps which control angling and levels of light, includes maps like toon_cloth or toon_hair.   
 
 These are the types of textures you will see most often, and the majority of them will have to be set in the chr json which will be discussed later. Some however, like diffuse and normal, can be set directly inside of blender and will have priority in the chr json over what maps are present in the default json. 
 
