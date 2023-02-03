@@ -10,7 +10,7 @@ Make sure you have [Blender](https://www.blender.org/download/) - preferably the
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Setting the right size (required)](#setting-the-right-size)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Textures](#textures)    
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Animations](#animations)    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Merge by distance](#merge-by-distance)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Clean Up and Debugging](#clean-up-and-debugging)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Creating the shadow](#creating-the-shadow)    
 * [Export to FBX (required)](#export-to-fbx)    
 * [Materials json files (required)](#materials-json-file)  
@@ -99,7 +99,21 @@ This should reposition the model at bind pose. The only thing left to do is pres
 You should now be able to export animations correctly.
 
 
-## Merge by distance  
+## Clean Up and Debugging
+
+At this point, if your model is added to the game, their is a chance it may not work off the bat. Kuro is very particular with its models and basically any junk data in the mdl can prevent the game from functioning correctly. Here are a few things you can do to your model in Blender which may help to prevent or fix any issues within the game itself. Make sure your blend is saved before this to ensure no data loss while attempting any of these.   
+
+1) Merge by Distance - Probably the most common issue is duplicate vertices, and its also one of the easiest to fix. Simply select all your vertices in edit mode, then go to Mesh/Clean up/Merge by distance. You will have a few option here , make sure to select Keep Sharp Edges, but the distance is something you may need to toy with. .0001 is the largest you can go typically without merging separate vertices that need to stay apart, but testing has showed that you may need to go up to maybe .0004 for results. Check though afterwards if you go that high that nothing like vertices in the face have been badly affected by the merge, especially the mouth area. You can also deselect the face though from the materials tab beforehand if you want to go higher.   
+
+2) Normalize weights - Occasionally some weights may not add up to 1, which the game really does not like. You can go to Weight Mode, then select the weights tab and hit normalize all to ensure that all weights on a certain mesh are normalized. You can also deselect lock active weights if your active vertex group may be the issue. Some weight painting may also be done here, if you know what you are doing in regards to that.   
+
+3) Delete the shadow - An error in the decimation of the shadow can cause even the main mesh to deform in game, so if the previous things don't work, delete the shadow to see if their is an error in it and potentially not the main mesh. It can always be remade afterwards so removing a potential factor is always useful.   
+
+4) Delete individual meshes - This one only applies if you have kept all of the meshes separate. Usually, errors in models only occur if rigs have been change and/or meshes were merged, but on very rare occasions it can be individual meshes themselves. Going through and deleting ones you see are deformed may help to isolate the issue but it is unlikely unmerged meshes will error in the first place.   
+
+5) Check your bones/Re-parent the rig - It may be possible that if you are adding new bones or swapping rigs, the weights did not apply correctly or the bind was incorrect. Removing your mesh from the rig, and reparenting it by selecting the rig and the mesh then going to Objects/Parent/Armature Deform may help reassign it properly. Also ensure that any bones needed have been added to the rig before this as missing bones damage the hierarchy, as well as the ability for the tool to properly compute the Inverse Bind Matrix.   
+
+If your mesh is still erroring after all this, you may want to try a different approach from the beginning to see if it may not be an error in the original file. For example, if you are attempting to port an outfit to a different character, ensure that all bones are in the new rig from the beginning, and if possible avoid actively merging or moving any meshes until necessary. Making sure your base outfit works in game before porting something like the characters head will help isolate where the issues are in the mesh before they appear.   
 
 ## Creating the shadow
 One of the things you will want to do at some point is create a shadow mesh for the game to use. In all 3d trails games, a low poly mesh is flattened to the ground and used to create the effect of a shadow, using only a single material on the whole mesh that is typically named "chr_shadow". To create this mesh, the easiest thing to do is to:
@@ -115,21 +129,6 @@ This drastically reduces the number of vertices while retaining the general shap
 # Export to FBX    
 If your scale is set, model work is done and the shadow created, it is time to export your model to an FBX. The most important things to note at this step is just the export settings. Ensure that Add Leaf Bones is turned off, as well as triangulation and tangent space is also turned off. Tangents are calculated by the Import tool itself and pre-existing ones will prevent the tool from reading the FBX. 
 
-Clean Up and Debugging:
-
-At this point, if your model is added to the game, their is a chance it may not work off the bat. Kuro is very particular with its models and basically any junk data in the mdl can prevent the game from functioning correctly. Here are a few things you can do to your model in Blender which may help to prevent or fix any issues within the game itself. Make sure your blend is saved before this to ensure no data loss while attempting any of these. 
-
-1) Merge by Distance - Probably the most common issue is duplicate vertices, and its also one of the easiest to fix. Simply select all your vertices in edit mode, then go to Mesh/Clean up/Merge by distance. You will have a few option here , make sure to select Keep Sharp Edges, but the distance is something you may need to toy with. .0001 is the largest you can go typically without merging separate vertices that need to stay apart, but testing has showed that you may need to go up to maybe .0004 for results. Check though afterwards if you go that high that nothing like vertices in the face have been badly affected by the merge, especially the mouth area. You can also deselect the face though from the materials tab beforehand if you want to go higher. 
-
-2) Normalize weights - Occasionally some weights may not add up to 1, which the game really does not like. You can go to Weight Mode, then select the weights tab and hit normalize all to ensure that all weights on a certain mesh are normalized. You can also deselect lock active weights if your active vertex group may be the issue. Some weight painting may also be done here, if you know what you are doing in regards to that. 
-
-3) Delete the shadow - An error in the decimation of the shadow can cause even the main mesh to deform in game, so if the previous things don't work, delete the shadow to see if their is an error in it and potentially not the main mesh. It can always be remade afterwards so removing a potential factor is always useful. 
-
-4) Delete individual meshes - This one only applies if you have kept all of the meshes separate. Usually, errors in models only occur if rigs have been change and/or meshes were merged, but on very rare occasions it can be individual meshes themselves. Going through and deleting ones you see are deformed may help to isolate the issue but it is unlikely unmerged meshes will error in the first place. 
-
-5) Check your bones/Re-parent the rig - It may be possible that if you are adding new bones or swapping rigs, the weights did not apply correctly or the bind was incorrect. Removing your mesh from the rig, and reparenting it by selecting the rig and the mesh then going to Objects/Parent/Armature Deform may help reassign it properly. Also ensure that any bones needed have been added to the rig before this as missing bones damage the hierarchy, as well as the ability for the tool to properly compute the Inverse Bind Matrix. 
-
-If your mesh is still erroring after all this, you may want to try a different approach from the beginning to see if it may not be an error in the original file. For example, if you are attempting to port an outfit to a different character, ensure that all bones are in the new rig from the beginning, and if possible avoid actively merging or moving any meshes until necessary. Making sure your base outfit works in game before porting something like the characters head will help isolate where the issues are in the mesh before they appear. 
 # Materials json files 
 The tool relies on a system of json files in order to setup the parameters for each material/shader. 
 There are two json files of interest: the first one is called "default_layouts.json". It is basically a catalogue of layouts for the most used materials that will help you gain time when writing a material file.  
