@@ -34,7 +34,7 @@ When this is done, both size should match:
 Now you can get rid of the dummy van's model and focus on Alear entirely.  
 
 ## Textures  
-Textures in Kuro are split into a few distinct parts. For the sake of organization, it is best to name textures in the same style as Kuro does, where it is given the name of the mdl, as well as a few distinct identifiers. These identifies each have a different meaning and identify what style of texture the file contains, such as:  
+Textures in Kuro are split into a few distinct parts. For the sake of organization, it is best to name textures in the same style as Kuro does, where it is given the name of the mdl, as well as a few distinct identifiers. The identifiers each have a different meaning and informs us what style of texture the file contains, such as:  
 
 00 - Face textures  
 01 - Hair textures  
@@ -104,11 +104,11 @@ You should now be able to export animations correctly.
 
 At this point, if your model is added to the game, their is a chance it may not work off the bat. Kuro is very particular with its models and basically any junk data in the mdl can prevent the game from functioning correctly. Here are a few things you can do to your model in Blender which may help to prevent or fix any issues within the game itself. Make sure your blend is saved before this to ensure no data loss while attempting any of these.   
 
-1) Merge by Distance - Probably the most common issue is duplicate vertices, and its also one of the easiest to fix. Simply select all your vertices in edit mode, then go to Mesh/Clean up/Merge by distance. You will have a few option here , make sure to select Keep Sharp Edges, but the distance is something you may need to toy with. .0001 is the largest you can go typically without merging separate vertices that need to stay apart, but testing has showed that you may need to go up to maybe .0004 for results. Check though afterwards if you go that high that nothing like vertices in the face have been badly affected by the merge, especially the mouth area. You can also deselect the face though from the materials tab beforehand if you want to go higher.   
+1) Merge by Distance - Probably the most common issue is duplicate vertices, and its also one of the easiest to fix. Simply select all your vertices in edit mode, then go to Mesh/Clean up/Merge by distance. A menu will appear in the bottom left, with a few options. Make sure you select Keep Sharp Edges, but the distance is something you may need to toy with. .0001 is the largest you can go typically without merging separate vertices that need to stay apart, but testing has showed that you may need to go up to maybe .0004 for results. Check though afterwards if you go that high that nothing like vertices in the face have been badly affected by the merge, especially the mouth area. You can also deselect the face though from the materials tab beforehand if you want to go higher.   
 
 2) Normalize weights - Occasionally some weights may not add up to 1, which the game really does not like. You can go to Weight Mode, then select the weights tab and hit normalize all to ensure that all weights on a certain mesh are normalized. You can also deselect lock active weights if your active vertex group may be the issue. Some weight painting may also be done here, if you know what you are doing in regards to that.   
 
-3) Delete the shadow - An error in the decimation of the shadow can cause even the main mesh to deform in game, so if the previous things don't work, delete the shadow to see if their is an error in it and potentially not the main mesh. It can always be remade afterwards so removing a potential factor is always useful.   
+3) Delete the shadow - An error in the decimation of the shadow can cause even the main mesh to deform in game, so if the previous options don't work, delete the shadow to see if their is an error in it and not the main mesh. It can always be remade afterwards so removing a potential factor is always useful.   
 
 4) Delete individual meshes - This one only applies if you have kept all of the meshes separate. Usually, errors in models only occur if rigs have been change and/or meshes were merged, but on very rare occasions it can be individual meshes themselves. Going through and deleting ones you see are deformed may help to isolate the issue but it is unlikely unmerged meshes will error in the first place.   
 
