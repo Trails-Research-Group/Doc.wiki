@@ -149,6 +149,12 @@ The typical process regarding json files is:
 Once you have your <fbx_file_name>.json located in the same folder as ED9MDLTool.exe, you can generate the .mdl file.  
 <p align="center"><img src="https://user-images.githubusercontent.com/69110695/216322854-12b2998b-b9dd-41a4-86c2-d5f32fb3983a.png"/></p>
 
+# Import the model
+Once your fbx file and your corresponding json file are ready, you can convert your .fbx into .mdl for the game to read it.  
+This step is pretty simple, you just have to drag and drop your .fbx file onto ED9MDLTool.exe.  
+Afterwards, place your model inside the game directory/c/asset/common/model, and your textures inside c/asset/dx11/image.  
+<p align="center"><img src="https://user-images.githubusercontent.com/69110695/216805451-2a0018f9-a6c0-413f-aff5-77e2e0afc739.gif"/></p>
+
 
 
 
