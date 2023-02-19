@@ -113,7 +113,7 @@ If not all tracks are replaced, the remainder will be taken from the original `B
 If you then check the ingame settings, you should find that the *Background Music* setting no longer says "On", but "Original", and toggling it switches to "Unnamed Pack 1".
 The name displayed in the menu can be customized by creating a file `BGM1/packname.txt` (max approx. 15 English letters or 7 Japanese letters, must be saved as Shift-JIS in the latter case).
 
-This is not limited to `BGM1` only: you can also create `BGM2`, `BGM3`, et cetera, but the numbers have to be consecutive or they will not be found. The max number is unknown.
+This is not limited to `BGM1` only: you can also create `BGM2`, `BGM3`, et cetera, but the numbers have to be consecutive or they will not be found. The maximum number is `BGM999`.
 
 # Useful programs & commands
 
