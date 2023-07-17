@@ -63,6 +63,7 @@ What I know is:
 - an uppercase letter can be A,B,C,D,E,F,G,H,I,J. A reads as frame 10, B, 11, ..., J 19.
 
 so 00#r10#0x reads as playing the frame 0 two times, then wait a random delay of 4.0s + RNG, then play frame 1, then play frame 0, then there is a #0x special tag (maybe it's some fade out, or a sign to loop the cycle, I don't know). Which basically means eyes open, then for a random delay (to add more of a natural feeling) stays like this, then at frame 1, close the eyes, and directly proceeds to frame 0 (open the eyes again). It's basically a blinking.
+![pattern2](https://github.com/Trails-Research-Group/Doc/assets/69110695/4d5a98cb-5895-4ff4-9c53-ed510bdb4120)
 
 Another example is for the mouth, 0[autoM0]:
 0#70sJ00+010#0x means:
