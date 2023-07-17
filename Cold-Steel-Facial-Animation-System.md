@@ -76,3 +76,30 @@ This is the speaking animation. It alternates between different shapes of the mo
 Now that you know how patterns work, it's up to you to create your own cycles in face.dat.
 
 # TBL editing
+When adding a dubbed line to the game, it is important to make sure that the mouth animation aligns with the different pauses that can occur during it.
+For example, in:
+"I guess this is the part where I say 
+'Nice to meet you!". I'm Dana."
+
+There is one significant pause, between the two sentences. 
+"I guess this is the part where I say 
+'Nice to meet you!". [PAUSE] I'm Dana."
+
+When saying it, the character should move their mouth up until the PAUSE, then stops for a certain amount of time, then opens it back for the last part of the line. To define the duration of the pauses, you will need to edit a tbl called "vc_timing_[us/jp].tbl".
+
+First start by adding a "VoiceTiming" entry copying an existing entry from an unrelated line. Then starts filling the different fields of the structure.
+The structure is very short, 12 bytes long.
+![vctiming](https://github.com/Trails-Research-Group/Doc/assets/69110695/fce50036-5bef-43fe-9cc4-101fb02a92b2)
+Ignoring the generic fields, the content of the entry is basically an array of "weirdly" encoded durations. On the screenshot above you can see there are 3 durations: FF, DF, and 3F. 
+Note that there is another type of entry in this TBL file, called "VoiceTimingInfo". There is only one entry of that type and it only contains two things: 
+![image](https://github.com/Trails-Research-Group/Doc/assets/69110695/d43e37ac-0230-4ce2-922c-3e74b4783b38)
+An integer equal to 0xC8 = 200, and another integer equal to 9. The 9 specifies the total length of the array of the VoiceTiming entries (including the padding), while the 200 is related to how the game converts real time to the encoded form it is using to store the durations.
+
+Each byte in the array of durations describes a period of 1.6 seconds, calculated by 1000 (hardcoded in the exe) divided by 200 (the 200 from the VoiceTimingInfo). The bytes tell how long the character has their mouth open and how long they have it closed, in chronological order, during their respective period of 1.6 seconds. However, how they do it is a bit tricky and involves binary representations.
+FF binary representation is 11111111. Each bit here represents a period of 1.6s/8 = 0.2 seconds. If it's 1, the mouth is open, if 0 it's closed during 0.2s. Thus a period of FF will make the character open their mouth for 1.6s. A period of DF which is 11011111 in binary will have 5 periods of 0.2s with the mouse open, then one period of 0.2s with the mouse closed, then again the mouth reopens for two periods of 0.2s.
+
+![audio track](https://github.com/Trails-Research-Group/Doc/assets/69110695/376160a8-50a1-45da-b954-74420f40fe25)
+This also means that you can only tune it as accurate as 0.2s periods are. If a silence occurs in the middle of a 0.2s long period, it should still be fine but if not you can still extend the silent part by editing the audio file it self.
+
+
+
