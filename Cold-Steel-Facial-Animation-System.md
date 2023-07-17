@@ -23,6 +23,31 @@ For example if you want to first make sure that blinking works, you need at leas
 Like on the above screenshot, it is also important to set an initial frame at frame 0 for blender to not "simplify" it too much and erase the first second that is not used. Timing is very important and your two frames need to be placed at the 50 and 51 frames.
 You also should make sure your scene is set at 30 fps: 
 ![image](https://github.com/Trails-Research-Group/Doc/assets/69110695/79b1736f-62b7-4f54-bf6b-1840b2242dab)
+And finally note that eyebrows come in two files: one for the left and one for the right, both with the same timings but with different keyframe values for rotation/translation/scaling, and different bones.
 
+Once your model is ready (all the faces are set at the correct frames), export it from Blender to fbx in order to open it in Maya. For this the export settings are really important. You need to make sure:
+- that Armature is the only thing exported
+- No leaf bones should be added 
+- Key all bones is disabled
+- No force Start/End keys
+- Simplify is set to 1.00
+![image](https://github.com/Trails-Research-Group/Doc/assets/69110695/5fa7c729-38de-479a-84e2-070edc3d8e92)
+![image](https://github.com/Trails-Research-Group/Doc/assets/69110695/eefe4a89-fc58-4692-ba55-d87dc19854da)
+
+After reimportation in Maya, you can directly export it to dae with the following settings:   
+![image](https://github.com/Trails-Research-Group/Doc/assets/69110695/efa8d739-965a-43a0-a532-eb817c45a9da)
+
+Note: for the whole process in Blender and Maya, it is very important that the armature is preserved as in the base model. Do not make any change like removing parent bones, just keep it as was in the original model file.
+Also, you have to make sure that your facial animations will not overlap with your global animations. This means that your regular animations (event, run, etc) where you're not supposed to be using the facial animation system (because the blinking is baked into those animations, for example) can have facial bones keyframes, BUT the animations that will use the facial animation system (typically, the WAIT animation, which will often be used to talk), SHOULD NOT have keyframes for the bones of the mouth and eyebrows. Failing to make sure of that will heavily alter the facial animations.
+
+Finally, you'll have to repack it into a pkg (C_CHRXXX_FC1.pkg).
+# Scripting
+
+So the reason why you need to edit frames 50 and 51 for the regular blinking animation is actually related to scripts. Remember when in scena scripts you can often see the strings "0[autoE0]", "0[autoM0]", etc?
+![image](https://github.com/Trails-Research-Group/Doc/assets/69110695/6ed7d92d-d71b-4da7-aeea-00bc33834a5e)
+
+The 0 designates the frame 0, while E and M are for Eyes and Mouth respectively.
+The game actually replaces "autoM0" with a facial string pattern that will describes the cycle. This string is defined in face.dat and comes in a few different combinations.
+![image](https://github.com/Trails-Research-Group/Doc/assets/69110695/3c084778-78e1-41e6-a18a-43fb6239a100)  
 
 # TBL editing
