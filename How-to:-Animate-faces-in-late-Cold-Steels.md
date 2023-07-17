@@ -7,8 +7,8 @@ A few notes that should be valid for Cold Steel (3 and 4) and Reverie's animatio
 
 
 # Model and animations  
-The first thing to understand about Cold Steel's facial animation system is that there are no "real" animation for speaking like you would have one for walking, running, etc. It is more of a succession of static frames that are selected then interpolated together in a cycle.
-Basically all the characters in the game should share the same type of order for the frames: frame 1 is a normal mood, eyes open, frame 2 is the same mood but eyes closed. Then frame 2 is a more "determined" kind of mood with eyes open, then frame 3 the same but eyes closed.
+The first thing to understand about Cold Steel's facial animation system is that there are no "real" animation for speaking like you would have one for walking, running, etc. It is more of a succession of static frames that are not meant to be played in order, but instead two or more can be selected from that list and the game will only interpolate between the selected ones following a cycle of frames.
+Basically all the characters in the game should share the same type of order for the frames: frame 0 is a normal mood, eyes open, frame 1 is the same mood but eyes closed. Then frame 2 is a more "determined" kind of mood with eyes open, then frame 3 the same but eyes closed.
 You can already tell that eyes will be closed on even frame numbers and open for odd numbers. It is not actually always the case, because out of the ~30 different frames there are, only 10 are used for blinking, while around 20 are used for the mouth movement when speaking.
 
 The keyframes used for each frame are specificied in the .dae.phyre files for the mouth, the eyebrows and the eyeball, inside C_CHRXXX_FC1.pkg. This pkg is linked to the character using the t_name table. In each of the .dae.phyre, you will find the keyframes for each group of bones related to the mouth, the eyebrows, etc.
