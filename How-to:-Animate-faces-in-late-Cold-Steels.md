@@ -138,9 +138,10 @@ When saying it, the character should move their mouth up until the PAUSE, then s
 First start by adding a "VoiceTiming" entry copying an existing entry from an unrelated line. Then starts filling the different fields of the structure.
 The structure is very short, 12 bytes long.
 <p align="center">
-  <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/fce50036-5bef-43fe-9cc4-101fb02a92b2">
+  <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/a9831831-ba8b-43f2-a6fe-57a51fdd8b31">
 </p>   
 <p align="center"><i>A VoiceTiming entry</i></p>
+
 Ignoring the generic fields, the content of the entry is basically an array of "weirdly" encoded durations. On the screenshot above you can see there are 3 durations: FF, DF, and 3F. 
 Note that there is another type of entry in this TBL file, called "VoiceTimingInfo". There is only one entry of that type and it only contains two things: 
 <p align="center">
