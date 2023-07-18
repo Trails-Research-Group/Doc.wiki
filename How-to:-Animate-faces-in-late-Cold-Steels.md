@@ -140,13 +140,13 @@ The structure is very short, 12 bytes long.
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/fce50036-5bef-43fe-9cc4-101fb02a92b2">
 </p>   
-<p align="center"><i>A _VoiceTiming_ entry</i></p>
+<p align="center"><i>A VoiceTiming entry</i></p>
 Ignoring the generic fields, the content of the entry is basically an array of "weirdly" encoded durations. On the screenshot above you can see there are 3 durations: FF, DF, and 3F. 
 Note that there is another type of entry in this TBL file, called "VoiceTimingInfo". There is only one entry of that type and it only contains two things: 
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/d43e37ac-0230-4ce2-922c-3e74b4783b38">
 </p>  
-<p align="center"><i>A _VoiceTimingInfo_ entry</i></p>
+<p align="center"><i>A VoiceTimingInfo entry</i></p>
 An integer equal to 0xC8 = 200, and another integer equal to 9. The 9 specifies the total length of the array of the VoiceTiming entries (including the padding), while the 200 is related to how the game converts real time to the encoded form it is using to store the durations.
   
 Each byte in the array of durations describes a period of 1.6 seconds, calculated by 1000 (hardcoded in the exe) divided by 200 (the 200 from the VoiceTimingInfo). The bytes tell how long the character has their mouth open and how long they have it closed, in chronological order, during their respective period of 1.6 seconds. However, how they do it is a bit tricky and involves binary representations.
@@ -156,7 +156,7 @@ FF binary representation is 11111111. Each bit here represents a period of 1.6s/
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/376160a8-50a1-45da-b954-74420f40fe25">
 </p>  
-<p align="center"><i>How the content of the _VoiceTiming_ entry relates to the audio track</i></p>
+<p align="center"><i>How the content of the VoiceTiming entry relates to the audio track</i></p>
   
 This also means that you can only tune it as accurate as 0.2s periods are. If a silence occurs in the middle of a 0.2s long period, it should still be fine but if not you can still extend the silent part by editing the audio file it self.
 
