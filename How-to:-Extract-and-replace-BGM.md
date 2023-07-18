@@ -15,8 +15,17 @@ The following formats are used:
 | ------------ | --------------------------------- | ------ | ----------- | ------------- |
 | Sky trilogy (XSeed PC version) | `BGM` | OGG Vorbis (192kbps stereo) | 44.1kHz | `LOOPLENGTH=samples` & `LOOPSTART=sample` as OGG comments (can be changed e.g. with [vorbiscomment](https://wiki.xiph.org/Vorbis-tools) or [audacity](https://www.audacityteam.org/)) |
 | Trails from Zero (NISA PC version) | `data_pc\bgm` | OGG Opus (192kbps stereo) | 48kHz | externally in `data\text\t_bgm._dt` (requires a hex editor)
-| Trails of Cold Steel & ToCS II (XSeed PC version) | `data\bgm\wav` | WAV (16 bit stereo) | 48kHz | ? |
+| Trails of Cold Steel & ToCS II (XSeed PC version) | `data\bgm\wav` | WAV (16 bit stereo) | 48kHz | `smpl` RIFF chunk |
 | Trails of Cold Steel III (NISA PC version) | `data\bgm\opus` | OGG Opus (stereo) | 48kHz | `loops=start_sample-end_sample` as OGG comment (can be changed e.g. with [opustools](https://opus-codec.org/downloads/)) |
+
+# `smpl` chunk (Trails of Cold Steel & ToCS II)
+
+The loop start and end sample is stored in the `.wav` file under a [RIFF](https://en.wikipedia.org/wiki/Resource_Interchange_File_Format) chunk `smpl`.
+This chunk is 60 (0x3C) bytes long.
+Start and end sample are 32 bit (4 byte) integers in little-endian byte order.
+The start sample begins at offset 44 (0x2C) relative to the start of the `smpl` content, the end sample begins right after at offset 48 (0x30).
+
+![hex editor screenshot highlighting different areas of a `.wav` file](img/bgm/wav-smpl-chunk.png)
 
 # How-To: Replace "Luxury Airship 'Lusitania'" with "The First Waltz"
 
