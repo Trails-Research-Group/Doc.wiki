@@ -62,10 +62,12 @@ Once your model is ready (all the faces are set at the correct frames), export i
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/eefe4a89-fc58-4692-ba55-d87dc19854da">
 </p>
+<p align="center"><i>Export settings for Blender</i></p>
 After reimportation in Maya, you can directly export it to dae with the following settings:
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/efa8d739-965a-43a0-a532-eb817c45a9da">
 </p>   
+<p align="center"><i>Export settings for Maya using the collada plugin</i></p>
 Note: for the whole process in Blender and Maya, it is very important that the armature is preserved as in the base model. Do not make any change like removing parent bones, just keep it as was in the original model file.
 Also, you have to make sure that your facial animations will not overlap with your global animations. This means that your regular animations (event, run, etc) where you're not supposed to be using the facial animation system (because the blinking is baked into those animations, for example) can have facial bones keyframes, BUT the animations that will use the facial animation system (typically, the WAIT animation, which will often be used to talk), SHOULD NOT have keyframes for the bones of the mouth and eyebrows. Failing to make sure of that will heavily alter the facial animations.
 
@@ -76,70 +78,86 @@ So the reason why you need to edit frames 50 and 51 for the regular blinking ani
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/6ed7d92d-d71b-4da7-aeea-00bc33834a5e">
 </p>   
+<p align="center"><i>Example of a script using facial commands</i></p>
+
 The 0 designates the frame 0, while E and M are for Eyes and Mouth respectively.
 The game actually replaces "autoM0" with a facial string pattern that will describes the cycle. This string is defined in face.dat and comes in a few different combinations.
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/3c084778-78e1-41e6-a18a-43fb6239a100">
 </p>   
+<p align="center"><i>Face.dat</i></p>
+
 So let's take an example, "0[autoE0]" which is the regular mood blinking. The game will replace [autoE0] with the string defined in face.dat for FC_autoE0, which is "0#r10#0x"
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/45068444-f076-4090-9a8c-f77cf3d63140">
 </p>   
-That gives: 0[autoE0] -> 00#r10#0x 
-This pattern can be read like a list of frames that will be played in order, with special tags defined by # and a lowercase lettter that can alter the speed and other properties of the animation. Unfortunately I don't know what all the tags do. 
-What I know is:
-- #Xr generates a random number and creates a timing based on that number, timing set at t = 4.0 + RNG (where t is in s).
-- #Xs sets the speed of the animation to X% of the original speed
-- #b is used to sync both eyebrows (it's a enables symmetry)
-- If a number or a uppercase letter is not between a # and a lowercase letter, it can be interpreted as a frame number.
-- If there is a + after a frame number, for example "0+", it will play the face at frame 0.5 (interpolated from frame 0 and 1)
-- an uppercase letter can be A,B,C,D,E,F,G,H,I,J. A reads as frame 10, B, 11, ..., J 19.
+That gives: 0[autoE0] -> 00#r10#0x  
+  
+This pattern can be read like a list of frames that will be played in order, with special tags defined by # and a lowercase lettter that can alter the speed and other properties of the animation. Unfortunately I don't know what all the tags do.  
+  
+What I know is:  
+
+* #Xr generates a random number and creates a timing based on that number, timing set at t = 4.0 + RNG (where t is in s).
+* #Xs sets the speed of the animation to X% of the original speed
+* #b is used to sync both eyebrows (it enables symmetry)
+* If a number or a uppercase letter is not between a # and a lowercase letter, it can be interpreted as a frame number.
+* If there is a + after a frame number, for example "0+", it will play the face at frame 0.5 (interpolated from frame 0 and 1)
+* an uppercase letter can be A,B,C,D,E,F,G,H,I,J. A reads as frame 10, B, 11, ..., J 19.
 
 so 00#r10#0x reads as playing the frame 0 two times, then wait a random delay of 4.0s + RNG, then play frame 1, then play frame 0, then there is a #0x special tag (maybe it's some fade out, or a sign to loop the cycle, I don't know). Which basically means eyes open, then for a random delay (to add more of a natural feeling) stays like this, then at frame 1, close the eyes, and directly proceeds to frame 0 (open the eyes again). It's basically a blinking.
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/4d5a98cb-5895-4ff4-9c53-ed510bdb4120">
 </p>   
+<p align="center"><i>Execution of the facial pattern in game</i></p>
 
 Another example is for the mouth, 0[autoM0]:
 0#70sJ00+010#0x means:
-1 - starts with frame 0
-2 - plays at 70% speed
-3 - plays frames J(frame 19), 0, 0.5, 0, 1
-4 - loops
+1. starts with frame 0
+2. plays at 70% speed
+3. plays frames J(frame 19), 0, 0.5, 0, 1
+4. loops
 
 This is the speaking animation. It alternates between different shapes of the mouth at a relatively slow rate while text is appearing on the screen.
 
 Now that you know how patterns work, it's up to you to create your own cycles in face.dat.
 
 # TBL editing
-When adding a dubbed line to the game, it is important to make sure that the mouth animation aligns with the different pauses that can occur during it.
-For example, in:
-"I guess this is the part where I say 
+When adding a dubbed line to the game, it is important to make sure that the mouth animation aligns with the different pauses that can occur during it.  
+For example, in:  
+  
+>"I guess this is the part where I say 
 'Nice to meet you!". I'm Dana."
-
-There is one significant pause, between the two sentences. 
-"I guess this is the part where I say 
-'Nice to meet you!". [PAUSE] I'm Dana."
-
-When saying it, the character should move their mouth up until the PAUSE, then stops for a certain amount of time, then opens it back for the last part of the line. To define the duration of the pauses, you will need to edit a tbl called "vc_timing_[us/jp].tbl".
+  
+There is one significant pause, between the two sentences.   
+  
+>I guess this is the part where I say 
+'Nice to meet you!".**[PAUSE]** I'm Dana.
+  
+When saying it, the character should move their mouth up until the PAUSE, then stops for a certain amount of time, then opens it back for the last part of the line, all in sync with the audio file that is playing. To define the duration and timing of the pauses, you will need to edit a tbl file called "vc_timing_[us/jp].tbl".
 
 First start by adding a "VoiceTiming" entry copying an existing entry from an unrelated line. Then starts filling the different fields of the structure.
 The structure is very short, 12 bytes long.
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/fce50036-5bef-43fe-9cc4-101fb02a92b2">
 </p>   
+<p align="center"><i>A _VoiceTiming_ entry</i></p>
 Ignoring the generic fields, the content of the entry is basically an array of "weirdly" encoded durations. On the screenshot above you can see there are 3 durations: FF, DF, and 3F. 
 Note that there is another type of entry in this TBL file, called "VoiceTimingInfo". There is only one entry of that type and it only contains two things: 
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/d43e37ac-0230-4ce2-922c-3e74b4783b38">
 </p>  
+<p align="center"><i>A _VoiceTimingInfo_ entry</i></p>
 An integer equal to 0xC8 = 200, and another integer equal to 9. The 9 specifies the total length of the array of the VoiceTiming entries (including the padding), while the 200 is related to how the game converts real time to the encoded form it is using to store the durations.
-
+  
 Each byte in the array of durations describes a period of 1.6 seconds, calculated by 1000 (hardcoded in the exe) divided by 200 (the 200 from the VoiceTimingInfo). The bytes tell how long the character has their mouth open and how long they have it closed, in chronological order, during their respective period of 1.6 seconds. However, how they do it is a bit tricky and involves binary representations.
+  
 FF binary representation is 11111111. Each bit here represents a period of 1.6s/8 = 0.2 seconds. If it's 1, the mouth is open, if 0 it's closed during 0.2s. Thus a period of FF will make the character open their mouth for 1.6s. A period of DF which is 11011111 in binary will have 5 periods of 0.2s with the mouse open, then one period of 0.2s with the mouse closed, then again the mouth reopens for two periods of 0.2s.
+  
 <p align="center">
   <img src="https://github.com/Trails-Research-Group/Doc/assets/69110695/376160a8-50a1-45da-b954-74420f40fe25">
 </p>  
+<p align="center"><i>How the content of the _VoiceTiming_ entry relates to the audio track</i></p>
+  
 This also means that you can only tune it as accurate as 0.2s periods are. If a silence occurs in the middle of a 0.2s long period, it should still be fine but if not you can still extend the silent part by editing the audio file it self.
 
 
