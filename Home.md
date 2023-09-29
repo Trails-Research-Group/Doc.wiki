@@ -1,1 +1,1 @@
-Welcome to our wiki where you will find guides on how to mod the Trails games.
+This wiki has moved to [the main doc repository](https://github.com/Trails-Research-Group/Doc/tree/main/tutorials)
