@@ -1,1 +1,1 @@
-This page has moved to https://github.com/Trails-Research-Group/Doc/blob/main/tutorials/Import-custom-models-to-Cold-Steel-IV.md
+This page has moved to https://github.com/Trails-Research-Group/Doc/blob/main/tutorials/Animate-faces-in-late-Cold-Steels.md
